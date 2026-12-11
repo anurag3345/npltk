@@ -1,0 +1,67 @@
+{
+ "model": "bert-base-multilingual-cased",
+ "mode": "token",
+ "seed": 1,
+ "device": "mps",
+ "params": 177300000,
+ "train_sents": 12463,
+ "dev_sents": 1385,
+ "test_sents": 1950,
+ "hparams": {
+  "lr": 3e-05,
+  "bs": 16,
+  "epochs": 6,
+  "patience": 2,
+  "max_len": 256
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.2908,
+   "dev_micro_f1": 0.8205,
+   "dev_macro_f1": 0.7146,
+   "elapsed_s": 626
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0864,
+   "dev_micro_f1": 0.8654,
+   "dev_macro_f1": 0.815,
+   "elapsed_s": 1205
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0522,
+   "dev_micro_f1": 0.8818,
+   "dev_macro_f1": 0.8254,
+   "elapsed_s": 1825
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.0333,
+   "dev_micro_f1": 0.8763,
+   "dev_macro_f1": 0.8416,
+   "elapsed_s": 2539
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.0206,
+   "dev_micro_f1": 0.8841,
+   "dev_macro_f1": 0.8414,
+   "elapsed_s": 3259
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.0131,
+   "dev_micro_f1": 0.886,
+   "dev_macro_f1": 0.8365,
+   "elapsed_s": 3967
+  }
+ ],
+ "best_epoch": 6,
+ "test": {
+  "micro_f1": 0.873,
+  "macro_f1": 0.7908
+ },
+ "note": "Recovered from the training log: the results file failed to save, so per-type scores and predictions are missing for this run."
+}

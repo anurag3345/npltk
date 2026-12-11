@@ -1,0 +1,40 @@
+{
+ "split": {
+  "train": 661217,
+  "dev": 36710,
+  "test": 36893
+ },
+ "lookup_baseline": {
+  "sentences": 36893,
+  "tokens": 719576,
+  "token_accuracy": 0.9743,
+  "macro_f1": 0.9121,
+  "weighted_f1": 0.9741,
+  "sentence_accuracy": 0.642,
+  "known_word_accuracy": 0.9794,
+  "unknown_word_accuracy": 0.6553,
+  "unknown_word_rate": 0.0156,
+  "by_part": {
+   "cs": 0.9624,
+   "newspaper-journal": 0.9783,
+   "books": 0.9725,
+   "webtext": 0.976
+  }
+ },
+ "models": {
+  "Sakonii/distilbert-base-nepali | 30000": {
+   "train_sentences": 30000,
+   "seeds": 1,
+   "token_accuracy": 0.9692,
+   "macro_f1": 0.7065,
+   "unknown_word_accuracy": 0.8637,
+   "sentence_accuracy": 0.6079,
+   "core_sample": 0.9531,
+   "other_parts": 0.9709,
+   "params_millions": 66.4,
+   "tokens_per_second": 4043,
+   "token_accuracy_std": 0.0
+  }
+ },
+ "best_run": "pos_Sakonii__distilbert-base-nepali_s1_n30000"
+}

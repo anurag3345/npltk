@@ -1,0 +1,140 @@
+{
+ "name": "ner_small_full_s2",
+ "variant": "full",
+ "seed": 2,
+ "params": 5768554,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 7.6346,
+   "dev_micro_f1": 0.6202,
+   "elapsed_s": 75
+  },
+  {
+   "epoch": 2,
+   "train_loss": 3.7865,
+   "dev_micro_f1": 0.7371,
+   "elapsed_s": 276
+  },
+  {
+   "epoch": 3,
+   "train_loss": 2.7196,
+   "dev_micro_f1": 0.7958,
+   "elapsed_s": 493
+  },
+  {
+   "epoch": 4,
+   "train_loss": 2.0846,
+   "dev_micro_f1": 0.825,
+   "elapsed_s": 789
+  },
+  {
+   "epoch": 5,
+   "train_loss": 1.7067,
+   "dev_micro_f1": 0.8387,
+   "elapsed_s": 1006
+  },
+  {
+   "epoch": 6,
+   "train_loss": 1.437,
+   "dev_micro_f1": 0.8545,
+   "elapsed_s": 1240
+  },
+  {
+   "epoch": 7,
+   "train_loss": 1.2338,
+   "dev_micro_f1": 0.8527,
+   "elapsed_s": 1467
+  },
+  {
+   "epoch": 8,
+   "train_loss": 1.0868,
+   "dev_micro_f1": 0.8639,
+   "elapsed_s": 1725
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.9258,
+   "dev_micro_f1": 0.8695,
+   "elapsed_s": 1979
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.8568,
+   "dev_micro_f1": 0.867,
+   "elapsed_s": 2262
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.7708,
+   "dev_micro_f1": 0.8724,
+   "elapsed_s": 2538
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.696,
+   "dev_micro_f1": 0.8818,
+   "elapsed_s": 2843
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.6319,
+   "dev_micro_f1": 0.8761,
+   "elapsed_s": 3173
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.5894,
+   "dev_micro_f1": 0.8804,
+   "elapsed_s": 3435
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.5164,
+   "dev_micro_f1": 0.8808,
+   "elapsed_s": 3839
+  }
+ ],
+ "best_epoch": 12,
+ "test_tokens_per_second": 4298,
+ "train_time_s": 3849,
+ "dev_micro_f1": 0.8818,
+ "test": {
+  "micro_f1": 0.849605055292259,
+  "micro_p": 0.8787581699346405,
+  "micro_r": 0.8223241590214068,
+  "macro_f1": 0.7939654641959217,
+  "per_type": {
+   "PER": {
+    "p": 0.93,
+    "r": 0.8340807174887892,
+    "f1": 0.8794326241134753,
+    "support": 1115.0
+   },
+   "LOC": {
+    "p": 0.8303341902313625,
+    "r": 0.7985166872682324,
+    "f1": 0.81411468178954,
+    "support": 809.0
+   },
+   "ORG": {
+    "p": 0.8395245170876672,
+    "r": 0.7902097902097902,
+    "f1": 0.814121037463977,
+    "support": 715.0
+   },
+   "DATE": {
+    "p": 0.9381818181818182,
+    "r": 0.9020979020979021,
+    "f1": 0.9197860962566845,
+    "support": 572.0
+   },
+   "EVENT": {
+    "p": 0.5423728813559322,
+    "r": 0.5423728813559322,
+    "f1": 0.5423728813559322,
+    "support": 59.0
+   }
+  }
+ }
+}

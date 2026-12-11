@@ -1,0 +1,9 @@
+# Large or licence-restricted material stays out of git; see README.md.
+data/
+models_local/
+hf_cache/
+runs/
+logs/
+release_models/
+*.pth
+*_human_check.csv

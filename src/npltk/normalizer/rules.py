@@ -29,6 +29,46 @@ SPACE_MAP = {
     "\uFEFF": "",    # BOM → remove
 }
 
+# Every Unicode space separator (category Zs) other than the plain space.
+_UNICODE_SPACES = re.compile("[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]")
+
+# Dependent signs: a base letter can carry each of these only once, so an
+# immediate repeat is always a typing or conversion error.
+_DEPENDENT_SIGNS = "\u0900-\u0903\u093C\u093E-\u094C\u0962\u0963"
+_REPEATED_SIGN = re.compile("([" + _DEPENDENT_SIGNS + "])\\1+")
+_MIXED_NASAL = re.compile("([\u0901\u0902])[\u0901\u0902]+")   # ंँ / ँं → keep the first
+
+# Vowels typed as two code points that render like one. Ordered: earlier
+# repairs feed later ones (अ + ा + े → अ + ो → ओ).
+_VOWEL_REPAIRS = (
+    ("र्इ", "ई"),      # legacy-font ई:  दुर्इ → दुई, तपार्इं → तपाईं
+    ("ाे", "ो"),       # याे → यो
+    ("ाै", "ौ"),       # काठमाडाैं → काठमाडौं
+    ("अा", "आ"),
+    ("अो", "ओ"),
+    ("अौ", "औ"),
+    ("आे", "ओ"),
+    ("आै", "औ"),
+    ("एे", "ऐ"),
+)
+# A vowel sign that already fills the top of the syllable, followed by a stray े / ै.
+_REDUNDANT_TOP_SIGN = re.compile("([ोौी])[ेै]+")
+
+_DIGITS = "0-9\u0966-\u096F"
+_VISARGA_AS_COLON = re.compile("(?<=[" + _DIGITS + "])ः(?=[" + _DIGITS + "])")
+# Words whose final visarga is often typed as an ASCII colon (पुन: → पुनः).
+_VISARGA_FINAL = (
+    "पुन", "प्राय", "क्रमश", "स्वत", "अन्तत", "सम्भवत", "अत", "मूलत", "विशेषत",
+    "सामान्यत", "साधारणत", "पूर्णत", "वस्तुत", "मुख्यत", "फलत", "प्रात", "अन्त",
+    "शनै", "मन", "तप", "अध",
+)
+# Prefixes whose visarga is word-internal (दु:ख → दुःख, नि:शुल्क → निःशुल्क).
+_VISARGA_INNER = ("दु", "नि")
+_COLON_AS_VISARGA = re.compile(
+    "(?<![\u0900-\u097F])(?:(" + "|".join(_VISARGA_FINAL) + "):"
+    "|(" + "|".join(_VISARGA_INNER) + "):(?=[\u0915-\u0939]))"
+)
+
 #  Nepali digit ↔ ASCII digit 
 NEPALI_TO_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
 ASCII_TO_NEPALI = str.maketrans("0123456789", "०१२३४५६७८९")
@@ -101,6 +141,7 @@ class WhitespaceNormalize:
         before = text
         for k, v in SPACE_MAP.items():
             text = text.replace(k, v)
+        text = _UNICODE_SPACES.sub(" ", text)
         text = re.sub(r"[ \t]+", " ", text)
         text = re.sub(r"\n{3,}", "\n\n", text)
         text = text.strip()
@@ -111,7 +152,12 @@ class WhitespaceNormalize:
 #  Rule 3 — Remove invisible control characters
 @dataclass
 class RemoveInvisibleChars:
-    """Strip C0 control chars (except \\n and \\t)."""
+    """Strip control characters (except \\n and \\t) and invisible format
+    characters such as the BOM, soft hyphen, word joiner and direction marks.
+
+    ZWJ and ZWNJ are format characters too, but they can be meaningful in
+    Devanagari, so they are left to ``ZWJZWNJCleanup``.
+    """
     name: str = "remove_invisible_chars"
 
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
@@ -120,7 +166,7 @@ class RemoveInvisibleChars:
         out_chars = []
         for ch in text:
             cat = unicodedata.category(ch)
-            if cat == "Cc" and ch not in ("\n", "\t"):
+            if (cat == "Cc" and ch not in ("\n", "\t")) or (cat == "Cf" and ch not in ("\u200C", "\u200D")):
                 removed += 1
                 continue
             out_chars.append(ch)
@@ -132,12 +178,21 @@ class RemoveInvisibleChars:
 
 @dataclass
 class ZWJZWNJCleanup:
-    """Remove zero-width joiner / non-joiner characters."""
+    """Remove ZWJ/ZWNJ except where they are meaningful.
+
+    After a halant they select how a conjunct is drawn (गर्\u200dयो, संसद्\u200cमा)
+    and are kept. Elsewhere next to Devanagari, digits or spaces they are
+    invisible noise and are removed. Between other characters (emoji
+    sequences such as family emoji) they are left alone.
+    """
     name: str = "zwj_zwnj_cleanup"
+
+    _STRAY = re.compile("(?:(?<=[\u0900-\u094C\u094E-\u097F0-9\\s])|^)[\u200C\u200D]+")
 
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
         before = text
-        out = text.replace("\u200D", "").replace("\u200C", "")
+        out = self._STRAY.sub("", text)
+        out = re.sub("(?<=्)([\u200C\u200D])[\u200C\u200D]+", r"\1", out)
         return out, {"changed": before != out}
 
 
@@ -146,12 +201,20 @@ class ZWJZWNJCleanup:
 
 @dataclass
 class HalantCleanup:
-    """Fix halant followed by whitespace or repeated halants."""
+    """Collapse repeated halants.
+
+    Joining a halant to the following word is opt-in (``join_space=True``, for
+    OCR-damaged text). Many Nepali words end in a halant (छन्, संसद्, विद्युत्),
+    so deleting the space after one merges separate words: "आउँछन् र" would
+    become "आउँछन्र".
+    """
     name: str = "halant_cleanup"
+    join_space: bool = False
 
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
         before = text
-        text = re.sub(r"्\s+", "्", text)    # halant + extraneous spaces
+        if self.join_space:
+            text = re.sub(r"्[ \t]+(?=[\u0915-\u0939\u0958-\u095F])", "्", text)
         text = re.sub(r"्{2,}", "्", text)   # repeated halant
         return text, {"changed": before != text}
 
@@ -159,13 +222,70 @@ class HalantCleanup:
 
 @dataclass
 class DiacriticDedupe:
-    """Remove repeated anusvara (ं) and chandrabindu (ँ)."""
+    """Collapse an immediately repeated dependent sign (दुुई → दुई, संंसद → संसद).
+
+    Covers vowel signs, anusvara, chandrabindu, visarga and nukta. When
+    anusvara and chandrabindu are stacked (छौंँ) the first one is kept.
+    """
     name: str = "diacritic_dedupe"
 
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
         before = text
-        text = re.sub(r"ं{2,}", "ं", text)
-        text = re.sub(r"ँ{2,}", "ँ", text)
+        text = _REPEATED_SIGN.sub(r"\1", text)
+        text = _MIXED_NASAL.sub(r"\1", text)
+        return text, {"changed": before != text}
+
+
+#  Rule 6b — Vowel repair
+
+@dataclass
+class VowelRepair:
+    """Repair vowels typed as two code points that look like one.
+
+    Legacy-font conversion and some keyboards produce sequences that render
+    like the intended vowel but are different strings, so "काठमाडाैं" and
+    "काठमाडौं" become two vocabulary entries:
+
+        ा + े → ो      ा + ै → ौ      अ + ा → आ      ए + े → ऐ
+        र + ् + इ → ई  (दुर्इ → दुई)   ो + े → ो      (गरेकोे → गरेको)
+
+    Unicode NFC does not unify these, because they are not canonically
+    equivalent.
+    """
+    name: str = "vowel_repair"
+
+    def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
+        before = text
+        for _ in range(3):                      # repairs can expose new ones
+            start = text
+            for bad, good in _VOWEL_REPAIRS:
+                if bad in text:
+                    text = text.replace(bad, good)
+            text = _REDUNDANT_TOP_SIGN.sub(r"\1", text)
+            text = _REPEATED_SIGN.sub(r"\1", text)
+            if text == start:
+                break
+        return text, {"changed": before != text}
+
+
+#  Rule 6c — Visarga / colon confusion
+
+@dataclass
+class VisargaNormalize:
+    """Fix visarga (ः) and colon (:) used for each other.
+
+        १०ः३० → १०:३०   (visarga between digits is a colon)
+        पुन:  → पुनः     दु:ख → दुःख   (colon after a known visarga word)
+
+    Only a fixed list of words is touched; a colon after any other word
+    ("तस्बिर: रासस") is left as it is.
+    """
+    name: str = "visarga_normalize"
+
+    def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
+        before = text
+        text = _VISARGA_AS_COLON.sub(":", text)
+        text = _COLON_AS_VISARGA.sub(lambda m: (m.group(1) or m.group(2)) + "ः", text)
         return text, {"changed": before != text}
 
 
@@ -214,6 +334,9 @@ class RepetitionCompress:
         हाहाहाहाहा → हाहा
         !!!!!!!    → !!
         aaaaaaa    → aa
+
+    Off by default: in edited text a tripled letter is usually real
+    (पीपीपी, आईईई, रासससिन्ह्वा). Enable it for social-media text.
     """
     name: str = "repetition_compress"
     max_repeat: int = 2
@@ -221,10 +344,13 @@ class RepetitionCompress:
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
         before = text
         n = self.max_repeat
+        # Digits, dots and whitespace are never compressed: 20000, २०००० and
+        # "..." are legitimate.
+        safe = r"[^\d\u0966-\u096F.\s]"
         # Single-char runs: (x){n+1,} → x * n
-        text = re.sub(r"(.)\1{" + str(n) + r",}", r"\1" * n, text)
+        text = re.sub(r"(" + safe + r")\1{" + str(n) + r",}", r"\1" * n, text)
         # Two-char syllable runs: (xy){n+1,} → xy * n   (catches हाहाहा…)
-        text = re.sub(r"(.{2})\1{" + str(n) + r",}", r"\1" * n, text)
+        text = re.sub(r"(" + safe + r"{2})\1{" + str(n) + r",}", r"\1" * n, text)
         return text, {"changed": before != text}
 
 
@@ -233,6 +359,7 @@ class RepetitionCompress:
 # Patterns to detect Devanagari and Latin blocks
 _DEV_CHAR = re.compile(r"[\u0900-\u097F]")
 _LAT_CHAR = re.compile(r"[A-Za-z]")
+_URL_LIKE = re.compile(r"://|^www\.|[A-Za-z0-9]@[A-Za-z0-9]")
 
 
 @dataclass
@@ -262,7 +389,7 @@ class ScriptBoundarySplit:
             has_dev = bool(_DEV_CHAR.search(word))
             has_lat = bool(_LAT_CHAR.search(word))
 
-            if has_dev and has_lat:
+            if has_dev and has_lat and not _URL_LIKE.search(word):
                 # Insert space at every Dev↔Lat boundary
                 new_word = self._split_at_boundaries(word)
                 out.append(new_word)
@@ -297,7 +424,9 @@ class ScriptBoundarySplit:
 
 #  Rule 11 — Hashtag / Mention splitter 
 
-_HASHTAG_RE = re.compile(r"([#@])([\w\u0900-\u097F]+)")
+# Only at the start of a token, so e-mail addresses (info@example.com) and
+# URL fragments (page#top) are not broken.
+_HASHTAG_RE = re.compile(r"(?<!\S)([#@])([\w\u0900-\u097F]+)")
 
 
 @dataclass
@@ -359,40 +488,49 @@ class AbbreviationRestore:
         return text, {"changed": before != text}
 
 
-#  Rule 13 — Postposition split  (IMPROVED — expanded list)
+#  Rule 13 — Postposition split (lexicon-guided, opt-in)
 @dataclass
 class PostpositionSplit:
     """
-    Split agglutinated Nepali postpositions from their root words.
+    Split attached Nepali postpositions from their root words.
         नेपालबाट → नेपाल बाट
-        घरहरूमा  → घरहरू मा
+        केटाहरूले → केटा हरू ले
+
+    This changes the text, so it is off by default; word segmentation belongs
+    to the tokenizer (``create_tokenizer(mode="word")``), and this rule only
+    delegates to the tokenizer's splitter. A blind suffix match must not be
+    used here: it splits अमेरिका → अमेरि का, सीमा → सी मा and भारत → भार त.
     """
     name: str = "postposition_split"
-    min_root_len: int = 2
 
     def apply(self, text: str) -> Tuple[str, Dict[str, Any]]:
+        splitter = _get_splitter()
         before = text
-        tokens = text.split(" ")
         out: List[str] = []
         splits = 0
-
-        for tok in tokens:
-            if not tok or not DEVANAGARI_WORD.match(tok) or len(tok) < 3:
+        for tok in text.split(" "):
+            if tok and DEVANAGARI_WORD.match(tok):
+                parts = splitter.split(tok)
+                splits += len(parts) > 1
+                out.extend(parts)
+            else:
                 out.append(tok)
-                continue
-
-            did_split = False
-            for suf in POSTPOSITIONS:
-                if tok.endswith(suf) and len(tok) > len(suf) + self.min_root_len - 1:
-                    root = tok[: -len(suf)]
-                    if len(root) >= self.min_root_len:
-                        out.extend([root, suf])
-                        splits += 1
-                        did_split = True
-                        break
-
-            if not did_split:
-                out.append(tok)
-
         after = " ".join(out)
         return after, {"splits": splits, "changed": before != after}
+
+
+_SPLITTER = None
+
+
+def _get_splitter():
+    global _SPLITTER
+    if _SPLITTER is None:
+        try:
+            from npltk.tokenizer.postposition import PostpositionSplitter
+        except ImportError as exc:  # pragma: no cover
+            raise RuntimeError(
+                "postposition_split needs the tokenizer's lexicon-guided splitter "
+                "(npltk.tokenizer.postposition), which this build does not include."
+            ) from exc
+        _SPLITTER = PostpositionSplitter()
+    return _SPLITTER

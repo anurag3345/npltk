@@ -1,0 +1,23 @@
+{
+ "component": "ner_mbert",
+ "model": "bert-base-multilingual-cased",
+ "disk_bytes": 712029740,
+ "params": 177271307,
+ "load_s": 2.91,
+ "sentences": 1000,
+ "tokens": 20553,
+ "seconds": 23.01,
+ "sentences_per_s": 43.5,
+ "tokens_per_s": 893,
+ "peak_rss_mb": 1130.2,
+ "torch_threads": 4,
+ "machine": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "processor": "arm",
+ "python": "3.13.13",
+ "torch": "2.15.0",
+ "passes_s": [
+  23.23,
+  23.01,
+  22.67
+ ]
+}

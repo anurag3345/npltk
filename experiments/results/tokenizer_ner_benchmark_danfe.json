@@ -1,0 +1,229 @@
+{
+ "whitespace": {
+  "precision": 0.4109,
+  "recall": 0.277,
+  "micro_f1": 0.3309,
+  "macro_f1": 0.2763,
+  "per_type_f1": {
+   "PER": 0.2865,
+   "LOC": 0.2809,
+   "ORG": 0.314,
+   "DATE": 0.5,
+   "EVENT": 0.0
+  },
+  "entity_boundary_ceiling": 0.4575,
+  "tokens_per_sentence": 12.45,
+  "tokens_per_second": 2015702,
+  "seconds": 43,
+  "new_word_minus_this_f1_ci95": [
+   0.3377,
+   0.3922
+  ]
+ },
+ "Indic NLP Library": {
+  "precision": 0.4451,
+  "recall": 0.3125,
+  "micro_f1": 0.3672,
+  "macro_f1": 0.329,
+  "per_type_f1": {
+   "PER": 0.3232,
+   "LOC": 0.3144,
+   "ORG": 0.3547,
+   "DATE": 0.5317,
+   "EVENT": 0.1212
+  },
+  "entity_boundary_ceiling": 0.5177,
+  "tokens_per_sentence": 13.76,
+  "tokens_per_second": 681372,
+  "seconds": 34,
+  "new_word_minus_this_f1_ci95": [
+   0.3018,
+   0.3574
+  ]
+ },
+ "spaCy (ne)": {
+  "precision": 0.4389,
+  "recall": 0.3085,
+  "micro_f1": 0.3623,
+  "macro_f1": 0.3261,
+  "per_type_f1": {
+   "PER": 0.3083,
+   "LOC": 0.3159,
+   "ORG": 0.3524,
+   "DATE": 0.5288,
+   "EVENT": 0.125
+  },
+  "entity_boundary_ceiling": 0.5111,
+  "tokens_per_sentence": 13.55,
+  "tokens_per_second": 58660,
+  "seconds": 39,
+  "new_word_minus_this_f1_ci95": [
+   0.3061,
+   0.361
+  ]
+ },
+ "NLTK TweetTokenizer": {
+  "precision": 0.4394,
+  "recall": 0.3112,
+  "micro_f1": 0.3644,
+  "macro_f1": 0.328,
+  "per_type_f1": {
+   "PER": 0.3177,
+   "LOC": 0.3141,
+   "ORG": 0.3556,
+   "DATE": 0.5238,
+   "EVENT": 0.129
+  },
+  "entity_boundary_ceiling": 0.5191,
+  "tokens_per_sentence": 13.6,
+  "tokens_per_second": 158901,
+  "seconds": 36,
+  "new_word_minus_this_f1_ci95": [
+   0.3047,
+   0.3599
+  ]
+ },
+ "NPLTK 0.3.3 rule": {
+  "precision": 0.4397,
+  "recall": 0.3132,
+  "micro_f1": 0.3658,
+  "macro_f1": 0.3292,
+  "per_type_f1": {
+   "PER": 0.3191,
+   "LOC": 0.321,
+   "ORG": 0.3501,
+   "DATE": 0.5267,
+   "EVENT": 0.129
+  },
+  "entity_boundary_ceiling": 0.5211,
+  "tokens_per_sentence": 13.81,
+  "tokens_per_second": 175673,
+  "seconds": 35,
+  "new_word_minus_this_f1_ci95": [
+   0.3029,
+   0.358
+  ]
+ },
+ "NPLTK 0.3.3 hybrid": {
+  "precision": 0.6294,
+  "recall": 0.4648,
+  "micro_f1": 0.5347,
+  "macro_f1": 0.4679,
+  "per_type_f1": {
+   "PER": 0.6119,
+   "LOC": 0.4735,
+   "ORG": 0.5048,
+   "DATE": 0.562,
+   "EVENT": 0.1875
+  },
+  "entity_boundary_ceiling": 0.7622,
+  "tokens_per_sentence": 16.97,
+  "tokens_per_second": 123502,
+  "seconds": 45,
+  "new_word_minus_this_f1_ci95": [
+   0.1391,
+   0.1864
+  ]
+ },
+ "NPLTK 0.3.3 word": {
+  "precision": 0.7254,
+  "recall": 0.5526,
+  "micro_f1": 0.6273,
+  "macro_f1": 0.5581,
+  "per_type_f1": {
+   "PER": 0.5846,
+   "LOC": 0.6092,
+   "ORG": 0.6698,
+   "DATE": 0.6844,
+   "EVENT": 0.2424
+  },
+  "entity_boundary_ceiling": 0.8346,
+  "tokens_per_sentence": 15.39,
+  "tokens_per_second": 193309,
+  "seconds": 32,
+  "new_word_minus_this_f1_ci95": [
+   0.055,
+   0.087
+  ]
+ },
+ "NPLTK new rule": {
+  "precision": 0.4466,
+  "recall": 0.3112,
+  "micro_f1": 0.3668,
+  "macro_f1": 0.3301,
+  "per_type_f1": {
+   "PER": 0.3217,
+   "LOC": 0.313,
+   "ORG": 0.3541,
+   "DATE": 0.5328,
+   "EVENT": 0.129
+  },
+  "entity_boundary_ceiling": 0.5198,
+  "tokens_per_sentence": 13.56,
+  "tokens_per_second": 433192,
+  "seconds": 14,
+  "new_word_minus_this_f1_ci95": [
+   0.3016,
+   0.3566
+  ]
+ },
+ "NPLTK new hybrid": {
+  "precision": 0.6329,
+  "recall": 0.4695,
+  "micro_f1": 0.5391,
+  "macro_f1": 0.4706,
+  "per_type_f1": {
+   "PER": 0.6121,
+   "LOC": 0.4832,
+   "ORG": 0.508,
+   "DATE": 0.5681,
+   "EVENT": 0.1818
+  },
+  "entity_boundary_ceiling": 0.7609,
+  "tokens_per_sentence": 15.74,
+  "tokens_per_second": 225716,
+  "seconds": 16,
+  "new_word_minus_this_f1_ci95": [
+   0.1349,
+   0.1813
+  ]
+ },
+ "NPLTK new word": {
+  "precision": 0.8033,
+  "recall": 0.6164,
+  "micro_f1": 0.6975,
+  "macro_f1": 0.6126,
+  "per_type_f1": {
+   "PER": 0.6621,
+   "LOC": 0.7239,
+   "ORG": 0.7145,
+   "DATE": 0.72,
+   "EVENT": 0.2424
+  },
+  "entity_boundary_ceiling": 0.9183,
+  "tokens_per_sentence": 15.63,
+  "tokens_per_second": 347845,
+  "seconds": 16
+ },
+ "Learned CRF segmenter (copies the benchmark's tokens)": {
+  "precision": 0.7752,
+  "recall": 0.5942,
+  "micro_f1": 0.6727,
+  "macro_f1": 0.5794,
+  "per_type_f1": {
+   "PER": 0.672,
+   "LOC": 0.7184,
+   "ORG": 0.6365,
+   "DATE": 0.6885,
+   "EVENT": 0.1818
+  },
+  "entity_boundary_ceiling": 0.8962,
+  "tokens_per_sentence": 15.75,
+  "tokens_per_second": 74294,
+  "seconds": 17,
+  "new_word_minus_this_f1_ci95": [
+   0.0124,
+   0.0375
+  ]
+ }
+}

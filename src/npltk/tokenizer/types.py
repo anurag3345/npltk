@@ -6,12 +6,18 @@ from typing import List
 
 
 class TokenType(str, Enum):
-    WORD_DEV = "WORD_DEV"       # Devanagari full word (rule-based path)
-    SUBWORD_DEV = "SUBWORD_DEV" # Devanagari sub-word piece (BPE model path)
+    WORD_DEV = "WORD_DEV"       # Devanagari word
+    SUBWORD_DEV = "SUBWORD_DEV" # Devanagari sub-word piece (SentencePiece path)
     WORD_LAT = "WORD_LAT"       # Latin word (code-mix)
-    NUM = "NUM"                 # numbers, dates, times
-    PUNCT = "PUNCT"             # punctuation
-    EMOJI = "EMOJI"             # emoji-like characters (heuristic)
+    WORD_OTHER = "WORD_OTHER"   # word in any other script (Arabic, CJK, Greek, ...)
+    NUM = "NUM"                 # numbers, dates, times, ordinals
+    ABBR = "ABBR"               # abbreviation written with dots (डा., वि.सं., U.S.)
+    URL = "URL"
+    EMAIL = "EMAIL"
+    HASHTAG = "HASHTAG"
+    MENTION = "MENTION"
+    PUNCT = "PUNCT"             # punctuation (a run such as "..." is one token)
+    EMOJI = "EMOJI"
     SYMBOL = "SYMBOL"           # other symbols / unknown
 
 
@@ -30,4 +36,3 @@ class TokenizedSentence:
     start: int
     end: int
     tokens: List[Token]
-

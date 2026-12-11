@@ -1,0 +1,243 @@
+{
+ "summary": {
+  "full": {
+   "seeds": 3,
+   "micro_f1_mean": 0.8446,
+   "micro_f1_std": 0.005,
+   "macro_f1_mean": 0.7779,
+   "macro_f1_std": 0.0159,
+   "per_type_f1": {
+    "PER": 0.876,
+    "LOC": 0.8119,
+    "ORG": 0.8081,
+    "DATE": 0.9088,
+    "EVENT": 0.4848
+   },
+   "per_type_p": {
+    "PER": 0.9232,
+    "LOC": 0.8357,
+    "ORG": 0.8335,
+    "DATE": 0.9247,
+    "EVENT": 0.5873
+   },
+   "per_type_r": {
+    "PER": 0.8335,
+    "LOC": 0.7899,
+    "ORG": 0.7841,
+    "DATE": 0.8934,
+    "EVENT": 0.4237
+   },
+   "best_epochs": [
+    14,
+    12,
+    13
+   ],
+   "params": 5768554,
+   "tokens_per_second": 4120
+  },
+  "no_char": {
+   "seeds": 3,
+   "micro_f1_mean": 0.8111,
+   "micro_f1_std": 0.0017,
+   "macro_f1_mean": 0.7375,
+   "macro_f1_std": 0.0017,
+   "per_type_f1": {
+    "PER": 0.8405,
+    "LOC": 0.772,
+    "ORG": 0.7749,
+    "DATE": 0.8835,
+    "EVENT": 0.4165
+   },
+   "per_type_p": {
+    "PER": 0.8778,
+    "LOC": 0.8205,
+    "ORG": 0.8055,
+    "DATE": 0.89,
+    "EVENT": 0.6097
+   },
+   "per_type_r": {
+    "PER": 0.8063,
+    "LOC": 0.7301,
+    "ORG": 0.7469,
+    "DATE": 0.877,
+    "EVENT": 0.3164
+   },
+   "best_epochs": [
+    16,
+    25,
+    13
+   ],
+   "params": 5193370,
+   "tokens_per_second": 4438
+  },
+  "no_crf": {
+   "seeds": 2,
+   "micro_f1_mean": 0.8277,
+   "micro_f1_std": 0.0002,
+   "macro_f1_mean": 0.7384,
+   "macro_f1_std": 0.0053,
+   "per_type_f1": {
+    "PER": 0.8606,
+    "LOC": 0.7998,
+    "ORG": 0.783,
+    "DATE": 0.902,
+    "EVENT": 0.3465
+   },
+   "per_type_p": {
+    "PER": 0.8849,
+    "LOC": 0.8157,
+    "ORG": 0.785,
+    "DATE": 0.9029,
+    "EVENT": 0.4167
+   },
+   "per_type_r": {
+    "PER": 0.8377,
+    "LOC": 0.7849,
+    "ORG": 0.7811,
+    "DATE": 0.9012,
+    "EVENT": 0.2966
+   },
+   "best_epochs": [
+    18,
+    17
+   ],
+   "params": 5768411,
+   "tokens_per_second": 17214
+  }
+ },
+ "error_analysis_model": "ner_small_full_s1",
+ "error_analysis": {
+  "gold_entities": 3270,
+  "categories": {
+   "spurious (no gold entity there)": 140,
+   "correct": 2644,
+   "wrong boundary": 171,
+   "missed": 355,
+   "right span, wrong type": 100
+  },
+  "type_confusions": [
+   [
+    "ORG",
+    "LOC",
+    33
+   ],
+   [
+    "PER",
+    "LOC",
+    20
+   ],
+   [
+    "LOC",
+    "ORG",
+    13
+   ],
+   [
+    "ORG",
+    "PER",
+    12
+   ],
+   [
+    "EVENT",
+    "LOC",
+    7
+   ],
+   [
+    "LOC",
+    "PER",
+    4
+   ],
+   [
+    "PER",
+    "ORG",
+    3
+   ],
+   [
+    "DATE",
+    "LOC",
+    2
+   ],
+   [
+    "ORG",
+    "EVENT",
+    2
+   ],
+   [
+    "DATE",
+    "EVENT",
+    1
+   ],
+   [
+    "PER",
+    "EVENT",
+    1
+   ],
+   [
+    "PER",
+    "DATE",
+    1
+   ]
+  ],
+  "recall_by_seen": {
+   "seen in training": [
+    1813,
+    2006,
+    0.9038
+   ],
+   "not seen in training": [
+    831,
+    1264,
+    0.6574
+   ]
+  },
+  "recall_by_length": {
+   "3 or more tokens": [
+    280,
+    380,
+    0.7368
+   ],
+   "2 tokens": [
+    990,
+    1123,
+    0.8816
+   ],
+   "1 token": [
+    1374,
+    1767,
+    0.7776
+   ]
+  },
+  "spurious_by_type": {
+   "ORG": 42,
+   "LOC": 53,
+   "PER": 30,
+   "DATE": 9,
+   "EVENT": 6
+  },
+  "examples": {
+   "wrong boundary": [
+    "नेपाल सरकार [ORG] → अध्यादेश तथा नेपाल सरकार [ORG]",
+    "कृष्णजङ्ग रायमाझी [PER] → श्री कृष्णजङ्ग रायमाझी [PER]",
+    "नानोछोरी [PER] → सर्जाम नानोछोरी [PER]",
+    "नेपाल चार्टर एकाउन्टेन्ट संस्था [ORG] → नेपाल चार्टर [ORG]",
+    "केएल दुगड [ORG] → केएल दुगड समूह [ORG]",
+    "नेपाल भ्रमण वर्ष [EVENT] → नेपाल [LOC]"
+   ],
+   "missed": [
+    "दक्षिण अफ्रिका [LOC]",
+    "हुवान [PER]",
+    "पाटन [LOC]",
+    "नानीछोरी [PER]",
+    "प्रियंका [PER]",
+    "वेष्टइण्डिज [ORG]"
+   ],
+   "right span, wrong type": [
+    "तामाङ [PER] → तामाङ [LOC]",
+    "भारत [LOC] → भारत [ORG]",
+    "नानीछोरी [PER] → नानीछोरी [LOC]",
+    "नानीछोरी [PER] → नानीछोरी [LOC]",
+    "डोलराज [PER] → डोलराज [LOC]",
+    "धुर्मुस [PER] → धुर्मुस [LOC]"
+   ]
+  }
+ }
+}

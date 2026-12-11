@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, cast
+
 
 import torch
 import torch.nn as nn
@@ -88,7 +88,9 @@ class BiLSTMCRFNER(nn.Module):
 
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(word_hidden_dim * 2, num_labels)
-        self.crf = CRF(num_labels)
+        # pytorch-crf (declared dependency). The released checkpoint was saved
+        # with the TorchCRF package; NERTagger remaps those parameter names.
+        self.crf = CRF(num_labels, batch_first=True)
 
     def forward(
         self,
@@ -107,11 +109,7 @@ class BiLSTMCRFNER(nn.Module):
         emissions = self.classifier(x)
         mask = mask.bool()
 
-        crf = cast(Any, self.crf)
-
         if labels is not None:
-            loss = -crf(emissions, labels, mask).mean()
-            return loss
+            return -self.crf(emissions, labels, mask=mask, reduction="mean")
 
-        predictions = crf.viterbi_decode(emissions, mask)
-        return predictions
+        return self.crf.decode(emissions, mask=mask)

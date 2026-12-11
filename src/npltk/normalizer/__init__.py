@@ -22,6 +22,8 @@ from .rules import (
     ZWJZWNJCleanup,
     HalantCleanup,
     DiacriticDedupe,
+    VowelRepair,
+    VisargaNormalize,
     PostpositionSplit,
     # New rules
     QuotationNormalize,
@@ -40,8 +42,8 @@ def build_normalizer(cfg: NormalizerConfig | None = None) -> Normalizer:
 
     Rule ordering matters:
     1. Unicode NFC first (canonical form for all subsequent regex)
-    2. Whitespace / invisible / ZWJ cleanup (remove noise)
-    3. Halant + diacritic fixes (Devanagari-specific corrections)
+    2. Invisible / ZWJ cleanup, then whitespace (remove noise)
+    3. Halant, repeated-sign, vowel and visarga repairs (Devanagari-specific)
     4. Quotation + digit normalization (standardise representations)
     5. Repetition compression (social media de-noise)
     6. Abbreviation protection (before any splitting)
@@ -54,18 +56,24 @@ def build_normalizer(cfg: NormalizerConfig | None = None) -> Normalizer:
     # ── Phase 1: Unicode & whitespace ────────────────────────────────────
     if cfg.unicode_nfc:
         rules.append(UnicodeNFC())
-    if cfg.whitespace:
-        rules.append(WhitespaceNormalize())
+    # Invisible characters go first: removing one next to a space would
+    # otherwise leave a double or trailing space behind.
     if cfg.invisible_chars:
         rules.append(RemoveInvisibleChars())
     if cfg.zwj_zwnj:
         rules.append(ZWJZWNJCleanup())
+    if cfg.whitespace:
+        rules.append(WhitespaceNormalize())
 
     # ── Phase 2: Devanagari-specific fixes ───────────────────────────────
     if cfg.halant_cleanup:
         rules.append(HalantCleanup())
     if cfg.diacritic_dedupe:
         rules.append(DiacriticDedupe())
+    if cfg.vowel_repair:
+        rules.append(VowelRepair())
+    if cfg.visarga_normalize:
+        rules.append(VisargaNormalize())
 
     # ── Phase 3: Standardisation ─────────────────────────────────────────
     if cfg.quotation_normalize:

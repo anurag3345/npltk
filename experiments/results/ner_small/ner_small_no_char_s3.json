@@ -1,0 +1,146 @@
+{
+ "name": "ner_small_no_char_s3",
+ "variant": "no_char",
+ "seed": 3,
+ "params": 5193370,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 8.676,
+   "dev_micro_f1": 0.5561,
+   "elapsed_s": 46
+  },
+  {
+   "epoch": 2,
+   "train_loss": 4.6781,
+   "dev_micro_f1": 0.6728,
+   "elapsed_s": 142
+  },
+  {
+   "epoch": 3,
+   "train_loss": 3.4184,
+   "dev_micro_f1": 0.7267,
+   "elapsed_s": 258
+  },
+  {
+   "epoch": 4,
+   "train_loss": 2.7285,
+   "dev_micro_f1": 0.7652,
+   "elapsed_s": 367
+  },
+  {
+   "epoch": 5,
+   "train_loss": 2.2694,
+   "dev_micro_f1": 0.7843,
+   "elapsed_s": 472
+  },
+  {
+   "epoch": 6,
+   "train_loss": 1.9639,
+   "dev_micro_f1": 0.8041,
+   "elapsed_s": 589
+  },
+  {
+   "epoch": 7,
+   "train_loss": 1.7048,
+   "dev_micro_f1": 0.8133,
+   "elapsed_s": 699
+  },
+  {
+   "epoch": 8,
+   "train_loss": 1.5198,
+   "dev_micro_f1": 0.8255,
+   "elapsed_s": 814
+  },
+  {
+   "epoch": 9,
+   "train_loss": 1.395,
+   "dev_micro_f1": 0.8252,
+   "elapsed_s": 931
+  },
+  {
+   "epoch": 10,
+   "train_loss": 1.2448,
+   "dev_micro_f1": 0.8307,
+   "elapsed_s": 1037
+  },
+  {
+   "epoch": 11,
+   "train_loss": 1.1461,
+   "dev_micro_f1": 0.834,
+   "elapsed_s": 1143
+  },
+  {
+   "epoch": 12,
+   "train_loss": 1.0565,
+   "dev_micro_f1": 0.8289,
+   "elapsed_s": 1243
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.9576,
+   "dev_micro_f1": 0.8389,
+   "elapsed_s": 1354
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.9006,
+   "dev_micro_f1": 0.8376,
+   "elapsed_s": 1475
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.8529,
+   "dev_micro_f1": 0.8321,
+   "elapsed_s": 1593
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.7855,
+   "dev_micro_f1": 0.8302,
+   "elapsed_s": 1707
+  }
+ ],
+ "best_epoch": 13,
+ "test_tokens_per_second": 4825,
+ "train_time_s": 1715,
+ "dev_micro_f1": 0.8389,
+ "test": {
+  "micro_f1": 0.8093559756488304,
+  "micro_p": 0.8499327052489906,
+  "micro_r": 0.7724770642201835,
+  "macro_f1": 0.7378437367773706,
+  "per_type": {
+   "PER": {
+    "p": 0.8643744030563515,
+    "r": 0.8116591928251121,
+    "f1": 0.8371877890841813,
+    "support": 1115.0
+   },
+   "LOC": {
+    "p": 0.8389458272327965,
+    "r": 0.7082818294190358,
+    "f1": 0.7680965147453083,
+    "support": 809.0
+   },
+   "ORG": {
+    "p": 0.8142414860681114,
+    "r": 0.7356643356643356,
+    "f1": 0.7729610580455547,
+    "support": 715.0
+   },
+   "DATE": {
+    "p": 0.8886925795053003,
+    "r": 0.8793706293706294,
+    "f1": 0.8840070298769772,
+    "support": 572.0
+   },
+   "EVENT": {
+    "p": 0.6333333333333333,
+    "r": 0.3220338983050847,
+    "f1": 0.42696629213483145,
+    "support": 59.0
+   }
+  }
+ }
+}

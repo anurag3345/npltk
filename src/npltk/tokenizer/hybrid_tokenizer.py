@@ -11,6 +11,7 @@ from the tokenization output.
 from __future__ import annotations
 
 import os
+import unicodedata
 from typing import Callable, List, Optional
 
 from .detokenize import detokenize_tokens
@@ -49,10 +50,29 @@ _DEFAULT_MODEL = os.path.join(os.path.dirname(__file__), "models", "nepali_token
 # ---------------------------------------------------------------------------
 # Core helper: expand a WORD_DEV PreToken using the SP model
 # ---------------------------------------------------------------------------
-def _expand_dev_token(pt: PreToken, sp) -> List[Token]:
+def _starts_inside_syllable(piece: str, previous: str) -> bool:
+    """True if cutting between *previous* and *piece* would split a written syllable:
+    the piece starts with a dependent sign (vowel sign, anusvara, halant, nukta ...)
+    or a joiner, or the previous piece ends in a halant or a joiner (a conjunct)."""
+    first, last = piece[0], previous[-1]
+    return (unicodedata.category(first) in ("Mn", "Mc") or first in "\u200c\u200d"
+            or last == "\u094d" or last in "\u200c\u200d")
+
+
+def _merge_inside_syllable(pieces: List[str]) -> List[str]:
+    out: List[str] = []
+    for p in pieces:
+        if out and p and _starts_inside_syllable(p, out[-1]):
+            out[-1] += p
+        elif p:
+            out.append(p)
+    return out
+
+
+def _expand_dev_token(pt: PreToken, sp, respect_syllables: bool = True) -> List[Token]:
     """
-    Run SentencePiece on a single Devanagari word chunk.
-    Reconstructs per-piece character offsets from the original span.
+    Run SentencePiece on a single Devanagari word chunk and return its
+    pieces with exact character offsets.
     """
     pieces: List[str] = sp.encode(pt.text, out_type=str)
 
@@ -61,33 +81,25 @@ def _expand_dev_token(pt: PreToken, sp) -> List[Token]:
         clean = pieces[0].lstrip("\u2581")
         return [Token(clean or pt.text, pt.start, pt.end, TokenType.WORD_DEV)]
 
-    tokens: List[Token] = []
-    cursor = pt.start
-    raw = pt.text
-    consumed = 0
+    cleaned = [p.lstrip("\u2581") for p in pieces]
+    if respect_syllables:
+        cleaned = _merge_inside_syllable(cleaned)
+        if len(cleaned) == 1:
+            return [Token(pt.text, pt.start, pt.end, TokenType.WORD_DEV)]
+    if "".join(cleaned) == pt.text:
+        # The pieces spell the word exactly: offsets follow from their lengths.
+        tokens = []
+        pos = pt.start
+        for clean in cleaned:
+            if clean:
+                tokens.append(Token(clean, pos, pos + len(clean), TokenType.SUBWORD_DEV))
+                pos += len(clean)
+        return tokens
 
-    for i, piece in enumerate(pieces):
-        clean = piece.lstrip("\u2581")   # remove sentencepiece space-prefix marker
-        if not clean:
-            continue
-
-        # Find piece in the remaining raw text (left-to-right, greedy).
-        # Track consumed chars so absolute offsets remain monotonic.
-        idx = raw.find(clean)
-        if idx == -1:
-            # fallback: emit with best-guess span
-            tokens.append(Token(clean, cursor, cursor + len(clean), TokenType.SUBWORD_DEV))
-            cursor += len(clean)
-        else:
-            abs_start = pt.start + consumed + idx
-            abs_end   = abs_start + len(clean)
-            tokens.append(Token(clean, abs_start, abs_end, TokenType.SUBWORD_DEV))
-            # Advance past this piece in the local raw string
-            raw    = raw[idx + len(clean):]
-            consumed += idx + len(clean)
-            cursor = abs_end
-
-    return tokens if tokens else [Token(pt.text, pt.start, pt.end, TokenType.WORD_DEV)]
+    # SentencePiece normalized the text (for example it dropped a joiner), so
+    # the pieces no longer spell the word. Keep the word whole rather than
+    # emit pieces with made-up offsets.
+    return [Token(pt.text, pt.start, pt.end, TokenType.WORD_DEV)]
 
 
 # ---------------------------------------------------------------------------
@@ -119,6 +131,11 @@ class NepaliHybridTokenizer:
     subword : bool
         If True (default), Devanagari words are segmented into sub-word
         pieces by the SP model.  Set to False to fall back to pure rule-based.
+    respect_syllables : bool
+        If True (default), a piece never starts inside a written syllable:
+        SentencePiece pieces that begin with a dependent sign (आउँछ + ौ) or
+        that would break a conjunct are joined to the piece before them. Set
+        to False to get the model's raw pieces.
     preprocess : callable, optional
         Optional text preprocessor applied before tokenization (for example,
         normalizer output used during model training). If preprocessing
@@ -132,11 +149,13 @@ class NepaliHybridTokenizer:
         split_into_sentences: bool = True,
         keep_punct: bool = True,
         subword: bool = True,
+        respect_syllables: bool = True,
         preprocess: Optional[Callable[[str], str]] = None,
     ) -> None:
         self.split_into_sentences = split_into_sentences
         self.keep_punct = keep_punct
         self.subword = subword
+        self.respect_syllables = respect_syllables
         self.preprocess = preprocess
         self._sp = None
 
@@ -158,7 +177,7 @@ class NepaliHybridTokenizer:
         out: List[Token] = []
         for pt in pre_tokens:
             if pt.type == TokenType.WORD_DEV and self.subword and self._sp is not None:
-                out.extend(_expand_dev_token(pt, self._sp))
+                out.extend(_expand_dev_token(pt, self._sp, self.respect_syllables))
             else:
                 out.append(Token(pt.text, pt.start, pt.end, pt.type))
         return out

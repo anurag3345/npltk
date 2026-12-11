@@ -1,3 +1,5 @@
-sentencepiece>=0.1.90,<0.2.0
+# Needed by every module
+sentencepiece>=0.2.0
+# Needed only by POSTagger and NERTagger (pip install "npltk[taggers]")
 torch>=2.0
 pytorch-crf>=0.7.2

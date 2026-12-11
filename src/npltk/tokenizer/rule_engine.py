@@ -1,11 +1,19 @@
 """
 rule_engine.py
 --------------
-Stage-1 of the hybrid pipeline.
+Stage 1 of every tokenizer mode: one regular-expression pass that cuts raw
+text into typed chunks with exact character offsets.
 
-Converts raw (normalized) text into coarse PreToken chunks using
-fast regex rules. Only WORD_DEV chunks are forwarded to the
-SentencePiece model in stage-2; all other types are finalized here.
+Conventions
+  * a number, date, time, ordinal, URL, e-mail address, hashtag, mention or
+    dotted abbreviation is one token;
+  * every punctuation mark is its own token, and a run of the same kind
+    ("...", "!!", "?!") is one token;
+  * a Devanagari word is never cut inside: joiners (गर्‍यो) and all dependent
+    signs stay with their word.
+
+Whitespace of any kind (including no-break and zero-width spaces) separates
+tokens and is not emitted.
 """
 from __future__ import annotations
 
@@ -13,46 +21,82 @@ import re
 from dataclasses import dataclass
 from typing import List
 
-from .types import Token, TokenType
-
-
-# ---------------------------------------------------------------------------
-# Unicode ranges
-# ---------------------------------------------------------------------------
-DEV_RANGE = r"\u0900-\u0963\u0966-\u097F"   # Devanagari block
-NEP_DIGIT = r"\u0966-\u096F"                 # Nepali digits ०–९
-
-PUNCT_CHARS = r"""।!?.,;:…—–\-(){}[\]<>«»""'''/\\|@#%^&*_+=~`"""
+from .types import TokenType
 
 # ---------------------------------------------------------------------------
-# Named-group master regex  (order matters!)
+# Character classes
 # ---------------------------------------------------------------------------
-def _build_pattern() -> re.Pattern:
-    url     = r"(?P<URL>(https?://|www\.)\S+)"
-    number  = rf"(?P<NUMBER>[\d{NEP_DIGIT}]+(?:[,\.:/\-][\d{NEP_DIGIT}]+)*)"
-    dev     = rf"(?P<WORD_DEV>[{DEV_RANGE}]+)"
-    lat     = r"(?P<WORD_LAT>[A-Za-z]+(?:'[A-Za-z]+)?)"
-    punct   = rf"(?P<PUNCT>[{re.escape(PUNCT_CHARS)}])"
-    ws      = r"(?P<WS>\s+)"
-    other   = r"(?P<OTHER>.)"
-    return re.compile("|".join([url, number, dev, lat, punct, ws, other]))
+# Devanagari letters and signs: the block without danda/double danda (0964,
+# 0965) and without the digits (0966-096F).
+DEV_WORD = "ऀ-ॣ॰-ॿ"
+DEV_RANGE = "ऀ-ॣ०-ॿ"     # letters, signs and digits
+NEP_DIGIT = "०-९"
+ZW_JOINERS = "‌‍"                    # meaningful inside a word (गर्‍यो)
+_INVISIBLE = "\u200B\uFEFF\u00AD\u200E\u200F\u2060\uFE0E\uFE0F"   # incl. stray variation selectors
+
+PUNCT_CHARS = "।॥!?.,;:…—–-(){}[]<>«»\"'/\\|@#%^&*_+=~`“”‘’‚„"
+
+# Titles and units written with one dot. A dot after any other word is
+# punctuation. Kept short on purpose: a wrong entry glues a full stop to a word.
+DEV_ABBREVIATIONS = (
+    "डा", "प्रा", "प्रो", "श्री", "श्रीमती", "सुश्री", "स्व", "पं", "रु", "नं", "सु",
+    "इ", "ई", "जि", "क्र", "डि", "गा", "उ",
+)
+LAT_ABBREVIATIONS = ("Dr", "Mr", "Mrs", "Ms", "Prof", "No", "vs", "etc", "Jr", "Sr", "St")
+
+_EMOJI = "\U0001F000-\U0001FAFF☀-➿⬀-⯿←-⇿"
+_EMOJI_MOD = "️\U0001F3FB-\U0001F3FF"
+
+
+def _build_pattern() -> "re.Pattern[str]":
+    d = rf"\d{NEP_DIGIT}"
+    w = rf"\w{DEV_RANGE}"
+    stop = r"\s<>\"“”‘’।॥"
+    url = rf"(?P<URL>(?:https?://|www\.)[^{stop}]*[^{stop}.,;:!?)\]}}'])"
+    email = r"(?P<EMAIL>[A-Za-z0-9][A-Za-z0-9._%+\-]*@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+)"
+    hashtag = rf"(?P<HASHTAG>(?<![{w}])#[{w}]+)"
+    mention = rf"(?P<MENTION>(?<![{w}])@[{w}]+)"
+    dev_abbr = "|".join(sorted(DEV_ABBREVIATIONS, key=len, reverse=True))
+    lat_abbr = "|".join(sorted(LAT_ABBREVIATIONS, key=len, reverse=True))
+    abbr = (
+        "(?P<ABBR>"
+        rf"(?<![{DEV_WORD}])(?:[{DEV_WORD}]{{1,4}}\.){{2,}}"           # वि.सं.  त्रि.वि.  ई.पू.
+        rf"|(?<![{DEV_WORD}])(?:{dev_abbr})\.(?![{DEV_WORD}])"          # डा.  रु.
+        r"|(?<![A-Za-z])(?:[A-Za-z]\.){2,}"                             # U.S.  e.g.
+        rf"|(?<![A-Za-z])(?:{lat_abbr})\."                              # Dr.  No.
+        ")"
+    )
+    number = (
+        rf"(?P<NUM>[{d}]+(?:[,.:/\-][{d}]+)*"
+        rf"(?:(?:औं|औँ|ौं|ौँ)(?![{DEV_WORD}]))?)"                        # ordinals: ५औं
+    )
+    dev = rf"(?P<WORD_DEV>[{DEV_WORD}](?:[{DEV_WORD}{ZW_JOINERS}]*[{DEV_WORD}])?)"
+    lat = r"(?P<WORD_LAT>[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F0-9]*(?:['’\-][A-Za-z\u00C0-\u024F0-9]+)*)"
+    # A word in any other script stays together instead of falling apart into symbols.
+    other_word = r"(?P<WORD_OTHER>[^\W\d_](?:[^\W\d_]|[\u0300-\u036F\u064B-\u065F])*)"
+    emoji = (
+        rf"(?P<EMOJI>[\U0001F1E6-\U0001F1FF]{{2}}"
+        rf"|[{_EMOJI}][{_EMOJI_MOD}]*(?:‍[{_EMOJI}][{_EMOJI_MOD}]*)*)"
+    )
+    punct_run = r"(?P<PUNCT_RUN>\.{2,}|…+|[!?]{2,}|-{2,}|।{2,}|॥+)"
+    punct = rf"(?P<PUNCT>[{re.escape(PUNCT_CHARS)}])"
+    ws = rf"(?P<WS>[\s{_INVISIBLE}{ZW_JOINERS}]+)"
+    other = r"(?P<OTHER>.)"
+    return re.compile("|".join([url, email, hashtag, mention, abbr, number, dev, lat, emoji,
+                                punct_run, punct, ws, other_word, other]), re.DOTALL)
 
 
 _MASTER = _build_pattern()
 
+_KIND = {
+    "URL": TokenType.URL, "EMAIL": TokenType.EMAIL, "HASHTAG": TokenType.HASHTAG,
+    "MENTION": TokenType.MENTION, "ABBR": TokenType.ABBR, "NUM": TokenType.NUM,
+    "WORD_DEV": TokenType.WORD_DEV, "WORD_LAT": TokenType.WORD_LAT, "WORD_OTHER": TokenType.WORD_OTHER,
+    "EMOJI": TokenType.EMOJI,
+    "PUNCT_RUN": TokenType.PUNCT, "PUNCT": TokenType.PUNCT, "OTHER": TokenType.SYMBOL,
+}
 
-def _is_emoji(ch: str) -> bool:
-    code = ord(ch)
-    return (
-        0x1F300 <= code <= 0x1FAFF
-        or 0x2600 <= code <= 0x26FF
-        or 0x2700 <= code <= 0x27BF
-    )
 
-
-# ---------------------------------------------------------------------------
-# PreToken — output of rule engine, input to model router
-# ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class PreToken:
     text: str
@@ -61,38 +105,15 @@ class PreToken:
     type: TokenType
 
 
-# ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
 def pre_tokenize(text: str, keep_punct: bool = True) -> List[PreToken]:
-    """
-    Segment *text* into coarse PreToken chunks.
-
-    WORD_DEV chunks → forwarded to SentencePiece model.
-    Everything else → converted directly to final Token by the caller.
-    """
+    """Cut *text* into typed chunks. ``text[t.start:t.end] == t.text`` always holds."""
     tokens: List[PreToken] = []
-
     for m in _MASTER.finditer(text):
         kind = m.lastgroup
-        val  = m.group(0)
-        s, e = m.start(), m.end()
-
         if kind == "WS":
             continue
-        elif kind == "URL":
-            tokens.append(PreToken(val, s, e, TokenType.SYMBOL))
-        elif kind == "NUMBER":
-            tokens.append(PreToken(val, s, e, TokenType.NUM))
-        elif kind == "WORD_DEV":
-            tokens.append(PreToken(val, s, e, TokenType.WORD_DEV))
-        elif kind == "WORD_LAT":
-            tokens.append(PreToken(val, s, e, TokenType.WORD_LAT))
-        elif kind == "PUNCT":
-            if keep_punct:
-                tokens.append(PreToken(val, s, e, TokenType.PUNCT))
-        else:  # OTHER
-            tp = TokenType.EMOJI if (len(val) == 1 and _is_emoji(val)) else TokenType.SYMBOL
-            tokens.append(PreToken(val, s, e, tp))
-
+        tp = _KIND[kind]
+        if tp == TokenType.PUNCT and not keep_punct:
+            continue
+        tokens.append(PreToken(m.group(0), m.start(), m.end(), tp))
     return tokens

@@ -1,0 +1,2933 @@
+{
+ "word": {
+  "whitespace": {
+   "passed": 35,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     1,
+     13
+    ],
+    "numbers": [
+     9,
+     13
+    ],
+    "abbreviations": [
+     6,
+     6
+    ],
+    "web and social": [
+     6,
+     7
+    ],
+    "mixed script": [
+     4,
+     4
+    ],
+    "word integrity": [
+     9,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "नेपाल सुन्दर देश हो।",
+     "expected": [
+      "नेपाल",
+      "सुन्दर",
+      "देश",
+      "हो",
+      "।"
+     ],
+     "got": [
+      "नेपाल",
+      "सुन्दर",
+      "देश",
+      "हो।"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "ऊ आयो, म गएँ; तर भेट भएन।",
+     "expected": [
+      "ऊ",
+      "आयो",
+      ",",
+      "म",
+      "गएँ",
+      ";",
+      "तर",
+      "भेट",
+      "भएन",
+      "।"
+     ],
+     "got": [
+      "ऊ",
+      "आयो,",
+      "म",
+      "गएँ;",
+      "तर",
+      "भेट",
+      "भएन।"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "के तिमी आउँछौ?",
+     "expected": [
+      "के",
+      "तिमी",
+      "आउँछौ",
+      "?"
+     ],
+     "got": [
+      "के",
+      "तिमी",
+      "आउँछौ?"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "ओहो! कति राम्रो।",
+     "expected": [
+      "ओहो",
+      "!",
+      "कति",
+      "राम्रो",
+      "।"
+     ],
+     "got": [
+      "ओहो!",
+      "कति",
+      "राम्रो।"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "श्लोक समाप्त भयो॥",
+     "expected": [
+      "श्लोक",
+      "समाप्त",
+      "भयो",
+      "॥"
+     ],
+     "got": [
+      "श्लोक",
+      "समाप्त",
+      "भयो॥"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "हेरौं... के हुन्छ",
+     "expected": [
+      "हेरौं",
+      "...",
+      "के",
+      "हुन्छ"
+     ],
+     "got": [
+      "हेरौं...",
+      "के",
+      "हुन्छ"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "काठमाडौं (नेपाल) राजधानी हो",
+     "expected": [
+      "काठमाडौं",
+      "(",
+      "नेपाल",
+      ")",
+      "राजधानी",
+      "हो"
+     ],
+     "got": [
+      "काठमाडौं",
+      "(नेपाल)",
+      "राजधानी",
+      "हो"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "नेपाल-भारत सम्बन्ध",
+     "expected": [
+      "नेपाल",
+      "-",
+      "भारत",
+      "सम्बन्ध"
+     ],
+     "got": [
+      "नेपाल-भारत",
+      "सम्बन्ध"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, \"म आउँछु\"",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "\"",
+      "म",
+      "आउँछु",
+      "\""
+     ],
+     "got": [
+      "उनले",
+      "भने,",
+      "\"म",
+      "आउँछु\""
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, ‘म आउँछु’",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ],
+     "got": [
+      "उनले",
+      "भने,",
+      "‘म",
+      "आउँछु’"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "“नेपाल” भनेको के हो?",
+     "expected": [
+      "“",
+      "नेपाल",
+      "”",
+      "भनेको",
+      "के",
+      "हो",
+      "?"
+     ],
+     "got": [
+      "“नेपाल”",
+      "भनेको",
+      "के",
+      "हो?"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "दाल/भात र तरकारी",
+     "expected": [
+      "दाल",
+      "/",
+      "भात",
+      "र",
+      "तरकारी"
+     ],
+     "got": [
+      "दाल/भात",
+      "र",
+      "तरकारी"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "वृद्धि ५०% भयो",
+     "expected": [
+      "वृद्धि",
+      "५०",
+      "%",
+      "भयो"
+     ],
+     "got": [
+      "वृद्धि",
+      "५०%",
+      "भयो"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "In 2024, 1,250.75 USD",
+     "expected": [
+      "In",
+      "2024",
+      ",",
+      "1,250.75",
+      "USD"
+     ],
+     "got": [
+      "In",
+      "2024,",
+      "1,250.75",
+      "USD"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "२० लाख ५० हजार।",
+     "expected": [
+      "२०",
+      "लाख",
+      "५०",
+      "हजार",
+      "।"
+     ],
+     "got": [
+      "२०",
+      "लाख",
+      "५०",
+      "हजार।"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "कक्षा १० मा पढ्छु।",
+     "expected": [
+      "कक्षा",
+      "१०",
+      "मा",
+      "पढ्छु",
+      "।"
+     ],
+     "got": [
+      "कक्षा",
+      "१०",
+      "मा",
+      "पढ्छु।"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https://example.com।"
+     ]
+    }
+   ]
+  },
+  "Indic NLP Library": {
+   "passed": 27,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     10,
+     13
+    ],
+    "numbers": [
+     6,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     1,
+     7
+    ],
+    "mixed script": [
+     2,
+     4
+    ],
+    "word integrity": [
+     8,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "हेरौं... के हुन्छ",
+     "expected": [
+      "हेरौं",
+      "...",
+      "के",
+      "हुन्छ"
+     ],
+     "got": [
+      "हेरौं",
+      ".",
+      ".",
+      ".",
+      "के",
+      "हुन्छ"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, ‘म आउँछु’",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ],
+     "got": [
+      "उनले",
+      "भने",
+      ",",
+      "‘म",
+      "आउँछु’"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "“नेपाल” भनेको के हो?",
+     "expected": [
+      "“",
+      "नेपाल",
+      "”",
+      "भनेको",
+      "के",
+      "हो",
+      "?"
+     ],
+     "got": [
+      "“नेपाल”",
+      "भनेको",
+      "के",
+      "हो",
+      "?"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मूल्य १,५०० रुपैयाँ हो",
+     "expected": [
+      "मूल्य",
+      "१,५००",
+      "रुपैयाँ",
+      "हो"
+     ],
+     "got": [
+      "मूल्य",
+      "१",
+      ",",
+      "५००",
+      "रुपैयाँ",
+      "हो"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "तापक्रम ३.५ डिग्री छ",
+     "expected": [
+      "तापक्रम",
+      "३.५",
+      "डिग्री",
+      "छ"
+     ],
+     "got": [
+      "तापक्रम",
+      "३",
+      ".",
+      "५",
+      "डिग्री",
+      "छ"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१-०१-१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१-०१-१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "-",
+      "०१",
+      "-",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१/०१/१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१/०१/१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "/",
+      "०१",
+      "/",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "बिहान १०:३० बजे",
+     "expected": [
+      "बिहान",
+      "१०:३०",
+      "बजे"
+     ],
+     "got": [
+      "बिहान",
+      "१०",
+      ":",
+      "३०",
+      "बजे"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "आर्थिक वर्ष २०८०/८१ को बजेट",
+     "expected": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०/८१",
+      "को",
+      "बजेट"
+     ],
+     "got": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०",
+      "/",
+      "८१",
+      "को",
+      "बजेट"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "In 2024, 1,250.75 USD",
+     "expected": [
+      "In",
+      "2024",
+      ",",
+      "1,250.75",
+      "USD"
+     ],
+     "got": [
+      "In",
+      "2024,1,250.75",
+      "USD"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "हेर्नुहोस् https://example.com/a_b?x=1 मा",
+     "expected": [
+      "हेर्नुहोस्",
+      "https://example.com/a_b?x=1",
+      "मा"
+     ],
+     "got": [
+      "हेर्नुहोस्",
+      "https",
+      ":",
+      "/",
+      "/",
+      "example",
+      ".",
+      "com",
+      "/",
+      "a",
+      "_",
+      "b",
+      "?",
+      "x",
+      "=",
+      "1",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "साइट www.example.org हो",
+     "expected": [
+      "साइट",
+      "www.example.org",
+      "हो"
+     ],
+     "got": [
+      "साइट",
+      "www",
+      ".",
+      "example",
+      ".",
+      "org",
+      "हो"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "इमेल info@example.com मा पठाउनुहोस्",
+     "expected": [
+      "इमेल",
+      "info@example.com",
+      "मा",
+      "पठाउनुहोस्"
+     ],
+     "got": [
+      "इमेल",
+      "info",
+      "@",
+      "example",
+      ".",
+      "com",
+      "मा",
+      "पठाउनुहोस्"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "@ram_kumar धन्यवाद",
+     "expected": [
+      "@ram_kumar",
+      "धन्यवाद"
+     ],
+     "got": [
+      "@",
+      "ram",
+      "_",
+      "kumar",
+      "धन्यवाद"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https",
+      ":",
+      "/",
+      "/",
+      "example",
+      ".",
+      "com",
+      "।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "Don't worry भन्यो",
+     "expected": [
+      "Don't",
+      "worry",
+      "भन्यो"
+     ],
+     "got": [
+      "Don",
+      "'",
+      "t",
+      "worry",
+      "भन्यो"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "नेपाल र　भारत",
+     "expected": [
+      "नेपाल",
+      "र",
+      "भारत"
+     ],
+     "got": [
+      "नेपाल र　भारत"
+     ]
+    }
+   ]
+  },
+  "spaCy (ne)": {
+   "passed": 37,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     12,
+     13
+    ],
+    "numbers": [
+     6,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     6,
+     7
+    ],
+    "mixed script": [
+     4,
+     4
+    ],
+    "word integrity": [
+     9,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "श्लोक समाप्त भयो॥",
+     "expected": [
+      "श्लोक",
+      "समाप्त",
+      "भयो",
+      "॥"
+     ],
+     "got": [
+      "श्लोक",
+      "समाप्त",
+      "भयो॥"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मूल्य १,५०० रुपैयाँ हो",
+     "expected": [
+      "मूल्य",
+      "१,५००",
+      "रुपैयाँ",
+      "हो"
+     ],
+     "got": [
+      "मूल्य",
+      "१",
+      ",",
+      "५००",
+      "रुपैयाँ",
+      "हो"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "तापक्रम ३.५ डिग्री छ",
+     "expected": [
+      "तापक्रम",
+      "३.५",
+      "डिग्री",
+      "छ"
+     ],
+     "got": [
+      "तापक्रम",
+      "३",
+      ".",
+      "५",
+      "डिग्री",
+      "छ"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१-०१-१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१-०१-१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "-",
+      "०१",
+      "-",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१/०१/१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१/०१/१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "/",
+      "०१",
+      "/",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "बिहान १०:३० बजे",
+     "expected": [
+      "बिहान",
+      "१०:३०",
+      "बजे"
+     ],
+     "got": [
+      "बिहान",
+      "१०",
+      ":",
+      "३०",
+      "बजे"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "आर्थिक वर्ष २०८०/८१ को बजेट",
+     "expected": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०/८१",
+      "को",
+      "बजेट"
+     ],
+     "got": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०",
+      "/",
+      "८१",
+      "को",
+      "बजेट"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "वृद्धि ५०% भयो",
+     "expected": [
+      "वृद्धि",
+      "५०",
+      "%",
+      "भयो"
+     ],
+     "got": [
+      "वृद्धि",
+      "५०%",
+      "भयो"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि.सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि.वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई.पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    }
+   ]
+  },
+  "NLTK wordpunct": {
+   "passed": 31,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     13,
+     13
+    ],
+    "numbers": [
+     6,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     1,
+     7
+    ],
+    "mixed script": [
+     2,
+     4
+    ],
+    "word integrity": [
+     9,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "numbers",
+     "text": "मूल्य १,५०० रुपैयाँ हो",
+     "expected": [
+      "मूल्य",
+      "१,५००",
+      "रुपैयाँ",
+      "हो"
+     ],
+     "got": [
+      "मूल्य",
+      "१",
+      ",",
+      "५००",
+      "रुपैयाँ",
+      "हो"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "तापक्रम ३.५ डिग्री छ",
+     "expected": [
+      "तापक्रम",
+      "३.५",
+      "डिग्री",
+      "छ"
+     ],
+     "got": [
+      "तापक्रम",
+      "३",
+      ".",
+      "५",
+      "डिग्री",
+      "छ"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१-०१-१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१-०१-१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "-",
+      "०१",
+      "-",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१/०१/१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१/०१/१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१",
+      "/",
+      "०१",
+      "/",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "बिहान १०:३० बजे",
+     "expected": [
+      "बिहान",
+      "१०:३०",
+      "बजे"
+     ],
+     "got": [
+      "बिहान",
+      "१०",
+      ":",
+      "३०",
+      "बजे"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "आर्थिक वर्ष २०८०/८१ को बजेट",
+     "expected": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०/८१",
+      "को",
+      "बजेट"
+     ],
+     "got": [
+      "आर्थिक",
+      "वर्ष",
+      "२०८०",
+      "/",
+      "८१",
+      "को",
+      "बजेट"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "In 2024, 1,250.75 USD",
+     "expected": [
+      "In",
+      "2024",
+      ",",
+      "1,250.75",
+      "USD"
+     ],
+     "got": [
+      "In",
+      "2024",
+      ",",
+      "1",
+      ",",
+      "250",
+      ".",
+      "75",
+      "USD"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "हेर्नुहोस् https://example.com/a_b?x=1 मा",
+     "expected": [
+      "हेर्नुहोस्",
+      "https://example.com/a_b?x=1",
+      "मा"
+     ],
+     "got": [
+      "हेर्नुहोस्",
+      "https",
+      "://",
+      "example",
+      ".",
+      "com",
+      "/",
+      "a_b",
+      "?",
+      "x",
+      "=",
+      "1",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "साइट www.example.org हो",
+     "expected": [
+      "साइट",
+      "www.example.org",
+      "हो"
+     ],
+     "got": [
+      "साइट",
+      "www",
+      ".",
+      "example",
+      ".",
+      "org",
+      "हो"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "इमेल info@example.com मा पठाउनुहोस्",
+     "expected": [
+      "इमेल",
+      "info@example.com",
+      "मा",
+      "पठाउनुहोस्"
+     ],
+     "got": [
+      "इमेल",
+      "info",
+      "@",
+      "example",
+      ".",
+      "com",
+      "मा",
+      "पठाउनुहोस्"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "@ram_kumar धन्यवाद",
+     "expected": [
+      "@ram_kumar",
+      "धन्यवाद"
+     ],
+     "got": [
+      "@",
+      "ram_kumar",
+      "धन्यवाद"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https",
+      "://",
+      "example",
+      ".",
+      "com",
+      "।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "Don't worry भन्यो",
+     "expected": [
+      "Don't",
+      "worry",
+      "भन्यो"
+     ],
+     "got": [
+      "Don",
+      "'",
+      "t",
+      "worry",
+      "भन्यो"
+     ]
+    }
+   ]
+  },
+  "NLTK TweetTokenizer": {
+   "passed": 40,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     12,
+     13
+    ],
+    "numbers": [
+     10,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     6,
+     7
+    ],
+    "mixed script": [
+     3,
+     4
+    ],
+    "word integrity": [
+     9,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "नेपाल-भारत सम्बन्ध",
+     "expected": [
+      "नेपाल",
+      "-",
+      "भारत",
+      "सम्बन्ध"
+     ],
+     "got": [
+      "नेपाल-भारत",
+      "सम्बन्ध"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१-०१-१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१-०१-१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१-०१-",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "मिति २०८१/०१/१५ मा",
+     "expected": [
+      "मिति",
+      "२०८१/०१/१५",
+      "मा"
+     ],
+     "got": [
+      "मिति",
+      "२०८१/०१",
+      "/",
+      "१५",
+      "मा"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "In 2024, 1,250.75 USD",
+     "expected": [
+      "In",
+      "2024",
+      ",",
+      "1,250.75",
+      "USD"
+     ],
+     "got": [
+      "In",
+      "2024",
+      ",",
+      "1,250",
+      ".",
+      "75",
+      "USD"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https://example.com।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    }
+   ]
+  },
+  "NPLTK 0.3.3 rule": {
+   "passed": 39,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     12,
+     13
+    ],
+    "numbers": [
+     13,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     3,
+     7
+    ],
+    "mixed script": [
+     3,
+     4
+    ],
+    "word integrity": [
+     8,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "हेरौं... के हुन्छ",
+     "expected": [
+      "हेरौं",
+      "...",
+      "के",
+      "हुन्छ"
+     ],
+     "got": [
+      "हेरौं",
+      ".",
+      ".",
+      ".",
+      "के",
+      "हुन्छ"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "इमेल info@example.com मा पठाउनुहोस्",
+     "expected": [
+      "इमेल",
+      "info@example.com",
+      "मा",
+      "पठाउनुहोस्"
+     ],
+     "got": [
+      "इमेल",
+      "info",
+      "@",
+      "example",
+      ".",
+      "com",
+      "मा",
+      "पठाउनुहोस्"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "@ram_kumar धन्यवाद",
+     "expected": [
+      "@ram_kumar",
+      "धन्यवाद"
+     ],
+     "got": [
+      "@",
+      "ram",
+      "_",
+      "kumar",
+      "धन्यवाद"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https://example.com।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "५औं पटक",
+     "expected": [
+      "५औं",
+      "पटक"
+     ],
+     "got": [
+      "५",
+      "औं",
+      "पटक"
+     ]
+    }
+   ]
+  },
+  "NPLTK 0.3.3 hybrid": {
+   "passed": 33,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     11,
+     13
+    ],
+    "numbers": [
+     13,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     3,
+     7
+    ],
+    "mixed script": [
+     2,
+     4
+    ],
+    "word integrity": [
+     4,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "के तिमी आउँछौ?",
+     "expected": [
+      "के",
+      "तिमी",
+      "आउँछौ",
+      "?"
+     ],
+     "got": [
+      "के",
+      "तिमी",
+      "आउँछ",
+      "ौ",
+      "?"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "हेरौं... के हुन्छ",
+     "expected": [
+      "हेरौं",
+      "...",
+      "के",
+      "हुन्छ"
+     ],
+     "got": [
+      "हेरौं",
+      ".",
+      ".",
+      ".",
+      "के",
+      "हुन्छ"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "इमेल info@example.com मा पठाउनुहोस्",
+     "expected": [
+      "इमेल",
+      "info@example.com",
+      "मा",
+      "पठाउनुहोस्"
+     ],
+     "got": [
+      "इमेल",
+      "info",
+      "@",
+      "example",
+      ".",
+      "com",
+      "मा",
+      "पठाउन",
+      "ुहोस्"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "@ram_kumar धन्यवाद",
+     "expected": [
+      "@ram_kumar",
+      "धन्यवाद"
+     ],
+     "got": [
+      "@",
+      "ram",
+      "_",
+      "kumar",
+      "धन्यवाद"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https://example.com।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "iPhone 15 किनेँ",
+     "expected": [
+      "iPhone",
+      "15",
+      "किनेँ"
+     ],
+     "got": [
+      "iPhone",
+      "15",
+      "किने",
+      "ँ"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "उसले गर्‍यो",
+     "expected": [
+      "उसले",
+      "गर्‍यो"
+     ],
+     "got": [
+      "उसले",
+      "गर्",
+      "‍",
+      "यो"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "संसद्‌मा छलफल",
+     "expected": [
+      "संसद्‌मा",
+      "छलफल"
+     ],
+     "got": [
+      "संसद्",
+      "मा",
+      "छलफल"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "आँऽऽ भन्यो",
+     "expected": [
+      "आँऽऽ",
+      "भन्यो"
+     ],
+     "got": [
+      "आँ",
+      "ऽऽ",
+      "भन्यो"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "फ़ोन र क़ानून",
+     "expected": [
+      "फ़ोन",
+      "र",
+      "क़ानून"
+     ],
+     "got": [
+      "फ़",
+      "ोन",
+      "र",
+      "क",
+      "़",
+      "ान",
+      "ून"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "५औं पटक",
+     "expected": [
+      "५औं",
+      "पटक"
+     ],
+     "got": [
+      "५",
+      "औं",
+      "पटक"
+     ]
+    }
+   ]
+  },
+  "NPLTK 0.3.3 word": {
+   "passed": 36,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     10,
+     13
+    ],
+    "numbers": [
+     13,
+     13
+    ],
+    "abbreviations": [
+     0,
+     6
+    ],
+    "web and social": [
+     3,
+     7
+    ],
+    "mixed script": [
+     3,
+     4
+    ],
+    "word integrity": [
+     7,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "हेरौं... के हुन्छ",
+     "expected": [
+      "हेरौं",
+      "...",
+      "के",
+      "हुन्छ"
+     ],
+     "got": [
+      "हेरौं",
+      ".",
+      ".",
+      ".",
+      "के",
+      "हुन्छ"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, \"म आउँछु\"",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "\"",
+      "म",
+      "आउँछु",
+      "\""
+     ],
+     "got": [
+      "उन",
+      "ले",
+      "भने",
+      ",",
+      "\"",
+      "म",
+      "आउँछु",
+      "\""
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, ‘म आउँछु’",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ],
+     "got": [
+      "उन",
+      "ले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "डा. शर्मा आए",
+     "expected": [
+      "डा.",
+      "शर्मा",
+      "आए"
+     ],
+     "got": [
+      "डा",
+      ".",
+      "शर्मा",
+      "आए"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "प्रा. डा. राम",
+     "expected": [
+      "प्रा.",
+      "डा.",
+      "राम"
+     ],
+     "got": [
+      "प्रा",
+      ".",
+      "डा",
+      ".",
+      "राम"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "वि.सं. २०८१ मा",
+     "expected": [
+      "वि.सं.",
+      "२०८१",
+      "मा"
+     ],
+     "got": [
+      "वि",
+      ".",
+      "सं",
+      ".",
+      "२०८१",
+      "मा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "त्रि.वि. को परीक्षा",
+     "expected": [
+      "त्रि.वि.",
+      "को",
+      "परीक्षा"
+     ],
+     "got": [
+      "त्रि",
+      ".",
+      "वि",
+      ".",
+      "को",
+      "परीक्षा"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "रु. ५०० तिरे",
+     "expected": [
+      "रु.",
+      "५००",
+      "तिरे"
+     ],
+     "got": [
+      "रु",
+      ".",
+      "५००",
+      "तिरे"
+     ]
+    },
+    {
+     "category": "abbreviations",
+     "text": "ई.पू. ५६३ मा",
+     "expected": [
+      "ई.पू.",
+      "५६३",
+      "मा"
+     ],
+     "got": [
+      "ई",
+      ".",
+      "पू",
+      ".",
+      "५६३",
+      "मा"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "इमेल info@example.com मा पठाउनुहोस्",
+     "expected": [
+      "इमेल",
+      "info@example.com",
+      "मा",
+      "पठाउनुहोस्"
+     ],
+     "got": [
+      "इमेल",
+      "info",
+      "@",
+      "example",
+      ".",
+      "com",
+      "मा",
+      "पठाउनुहोस्"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "#नेपाल राम्रो छ",
+     "expected": [
+      "#नेपाल",
+      "राम्रो",
+      "छ"
+     ],
+     "got": [
+      "#",
+      "नेपाल",
+      "राम्रो",
+      "छ"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "@ram_kumar धन्यवाद",
+     "expected": [
+      "@ram_kumar",
+      "धन्यवाद"
+     ],
+     "got": [
+      "@",
+      "ram",
+      "_",
+      "kumar",
+      "धन्यवाद"
+     ]
+    },
+    {
+     "category": "web and social",
+     "text": "लिंक https://example.com।",
+     "expected": [
+      "लिंक",
+      "https://example.com",
+      "।"
+     ],
+     "got": [
+      "लिंक",
+      "https://example.com।"
+     ]
+    },
+    {
+     "category": "mixed script",
+     "text": "COVID-19 को खोप",
+     "expected": [
+      "COVID-19",
+      "को",
+      "खोप"
+     ],
+     "got": [
+      "COVID",
+      "-",
+      "19",
+      "को",
+      "खोप"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "उसले गर्‍यो",
+     "expected": [
+      "उसले",
+      "गर्‍यो"
+     ],
+     "got": [
+      "उस",
+      "ले",
+      "गर्‍यो"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "५औं पटक",
+     "expected": [
+      "५औं",
+      "पटक"
+     ],
+     "got": [
+      "५",
+      "औं",
+      "पटक"
+     ]
+    }
+   ]
+  },
+  "NPLTK (repo) rule": {
+   "passed": 52,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     13,
+     13
+    ],
+    "numbers": [
+     13,
+     13
+    ],
+    "abbreviations": [
+     6,
+     6
+    ],
+    "web and social": [
+     7,
+     7
+    ],
+    "mixed script": [
+     4,
+     4
+    ],
+    "word integrity": [
+     9,
+     9
+    ]
+   },
+   "failures": []
+  },
+  "NPLTK (repo) hybrid": {
+   "passed": 51,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     13,
+     13
+    ],
+    "numbers": [
+     13,
+     13
+    ],
+    "abbreviations": [
+     6,
+     6
+    ],
+    "web and social": [
+     7,
+     7
+    ],
+    "mixed script": [
+     4,
+     4
+    ],
+    "word integrity": [
+     8,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "word integrity",
+     "text": "आँऽऽ भन्यो",
+     "expected": [
+      "आँऽऽ",
+      "भन्यो"
+     ],
+     "got": [
+      "आँ",
+      "ऽऽ",
+      "भन्यो"
+     ]
+    }
+   ]
+  },
+  "NPLTK (repo) word": {
+   "passed": 46,
+   "total": 52,
+   "by_category": {
+    "punctuation": [
+     10,
+     13
+    ],
+    "numbers": [
+     12,
+     13
+    ],
+    "abbreviations": [
+     6,
+     6
+    ],
+    "web and social": [
+     7,
+     7
+    ],
+    "mixed script": [
+     4,
+     4
+    ],
+    "word integrity": [
+     7,
+     9
+    ]
+   },
+   "failures": [
+    {
+     "category": "punctuation",
+     "text": "उनले भने, \"म आउँछु\"",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "\"",
+      "म",
+      "आउँछु",
+      "\""
+     ],
+     "got": [
+      "उन",
+      "ले",
+      "भने",
+      ",",
+      "\"",
+      "म",
+      "आउँछु",
+      "\""
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "उनले भने, ‘म आउँछु’",
+     "expected": [
+      "उनले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ],
+     "got": [
+      "उन",
+      "ले",
+      "भने",
+      ",",
+      "‘",
+      "म",
+      "आउँछु",
+      "’"
+     ]
+    },
+    {
+     "category": "punctuation",
+     "text": "“नेपाल” भनेको के हो?",
+     "expected": [
+      "“",
+      "नेपाल",
+      "”",
+      "भनेको",
+      "के",
+      "हो",
+      "?"
+     ],
+     "got": [
+      "“",
+      "नेपाल",
+      "”",
+      "भने",
+      "को",
+      "के",
+      "हो",
+      "?"
+     ]
+    },
+    {
+     "category": "numbers",
+     "text": "उनी २५ वर्षका भए",
+     "expected": [
+      "उनी",
+      "२५",
+      "वर्षका",
+      "भए"
+     ],
+     "got": [
+      "उनी",
+      "२५",
+      "वर्ष",
+      "का",
+      "भए"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "उसले गर्‍यो",
+     "expected": [
+      "उसले",
+      "गर्‍यो"
+     ],
+     "got": [
+      "उस",
+      "ले",
+      "गर्‍यो"
+     ]
+    },
+    {
+     "category": "word integrity",
+     "text": "संसद्‌मा छलफल",
+     "expected": [
+      "संसद्‌मा",
+      "छलफल"
+     ],
+     "got": [
+      "संसद्‌",
+      "मा",
+      "छलफल"
+     ]
+    }
+   ]
+  }
+ },
+ "sentence": {
+  "Indic NLP Library": {
+   "passed": 11,
+   "total": 15,
+   "failures": [
+    {
+     "text": "उनले भने, \"म आउँछु।\" त्यसपछि गए।",
+     "expected": [
+      "उनले भने, \"म आउँछु।\"",
+      "त्यसपछि गए।"
+     ],
+     "got": [
+      "उनले भने, \"म आउँछु।",
+      "\" त्यसपछि गए।"
+     ]
+    },
+    {
+     "text": "के हो यो?! अचम्म।",
+     "expected": [
+      "के हो यो?!",
+      "अचम्म।"
+     ],
+     "got": [
+      "के हो यो?",
+      "!",
+      "अचम्म।"
+     ]
+    },
+    {
+     "text": "उनी (जो हिजो आए।) आज गए।",
+     "expected": [
+      "उनी (जो हिजो आए।) आज गए।"
+     ],
+     "got": [
+      "उनी (जो हिजो आए।",
+      ") आज गए।"
+     ]
+    },
+    {
+     "text": "In 2024, U.S. sales rose. It was good.",
+     "expected": [
+      "In 2024, U.S. sales rose.",
+      "It was good."
+     ],
+     "got": [
+      "In 2024, U. S. sales rose.",
+      "It was good."
+     ]
+    }
+   ]
+  },
+  "split on । ? !": {
+   "passed": 10,
+   "total": 15,
+   "failures": [
+    {
+     "text": "उनले भने, \"म आउँछु।\" त्यसपछि गए।",
+     "expected": [
+      "उनले भने, \"म आउँछु।\"",
+      "त्यसपछि गए।"
+     ],
+     "got": [
+      "उनले भने, \"म आउँछु।",
+      "\" त्यसपछि गए।"
+     ]
+    },
+    {
+     "text": "के हो यो?! अचम्म।",
+     "expected": [
+      "के हो यो?!",
+      "अचम्म।"
+     ],
+     "got": [
+      "के हो यो?",
+      "!",
+      "अचम्म।"
+     ]
+    },
+    {
+     "text": "श्लोक एक॥ श्लोक दुई॥",
+     "expected": [
+      "श्लोक एक॥",
+      "श्लोक दुई॥"
+     ],
+     "got": [
+      "श्लोक एक॥ श्लोक दुई॥"
+     ]
+    },
+    {
+     "text": "उनी (जो हिजो आए।) आज गए।",
+     "expected": [
+      "उनी (जो हिजो आए।) आज गए।"
+     ],
+     "got": [
+      "उनी (जो हिजो आए।",
+      ") आज गए।"
+     ]
+    },
+    {
+     "text": "In 2024, U.S. sales rose. It was good.",
+     "expected": [
+      "In 2024, U.S. sales rose.",
+      "It was good."
+     ],
+     "got": [
+      "In 2024, U.S. sales rose. It was good."
+     ]
+    }
+   ]
+  },
+  "NPLTK 0.3.3": {
+   "passed": 12,
+   "total": 15,
+   "failures": [
+    {
+     "text": "के हो यो?! अचम्म।",
+     "expected": [
+      "के हो यो?!",
+      "अचम्म।"
+     ],
+     "got": [
+      "के हो यो?",
+      "!",
+      "अचम्म।"
+     ]
+    },
+    {
+     "text": "उनी (जो हिजो आए।) आज गए।",
+     "expected": [
+      "उनी (जो हिजो आए।) आज गए।"
+     ],
+     "got": [
+      "उनी (जो हिजो आए।)",
+      "आज गए।"
+     ]
+    },
+    {
+     "text": "In 2024, U.S. sales rose. It was good.",
+     "expected": [
+      "In 2024, U.S. sales rose.",
+      "It was good."
+     ],
+     "got": [
+      "In 2024, U.S. sales rose. It was good."
+     ]
+    }
+   ]
+  },
+  "NPLTK (repo)": {
+   "passed": 15,
+   "total": 15,
+   "failures": []
+  }
+ }
+}

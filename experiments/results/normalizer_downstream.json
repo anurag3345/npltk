@@ -1,0 +1,259 @@
+{
+ "test_sentences": 1950,
+ "gold_entities": 3213,
+ "test_sentences_changed_by_normalizer": 232,
+ "levels": {
+  "0%": {
+   "sentences_with_noise": 0,
+   "oov_rate_without": 0.0638,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.7674,
+    "f1_with": 0.7659,
+    "gain": -0.0015,
+    "gain_ci95": [
+     -0.0035,
+     0.0001
+    ],
+    "p_one_sided": 0.972
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.726,
+    "f1_with": 0.7256,
+    "gain": -0.0004,
+    "gain_ci95": [
+     -0.0019,
+     0.0012
+    ],
+    "p_one_sided": 0.7045
+   }
+  },
+  "2%": {
+   "sentences_with_noise": 39,
+   "oov_rate_without": 0.0686,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.7639,
+    "f1_with": 0.7659,
+    "gain": 0.002,
+    "gain_ci95": [
+     -0.0009,
+     0.0051
+    ],
+    "p_one_sided": 0.1045
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.7208,
+    "f1_with": 0.7256,
+    "gain": 0.0047,
+    "gain_ci95": [
+     0.0014,
+     0.0086
+    ],
+    "p_one_sided": 0.001
+   }
+  },
+  "10%": {
+   "sentences_with_noise": 200,
+   "oov_rate_without": 0.0886,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.7488,
+    "f1_with": 0.7659,
+    "gain": 0.0171,
+    "gain_ci95": [
+     0.0116,
+     0.0227
+    ],
+    "p_one_sided": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.7005,
+    "f1_with": 0.7256,
+    "gain": 0.025,
+    "gain_ci95": [
+     0.0183,
+     0.0323
+    ],
+    "p_one_sided": 0.0
+   }
+  },
+  "25%": {
+   "sentences_with_noise": 480,
+   "oov_rate_without": 0.1266,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.7341,
+    "f1_with": 0.7659,
+    "gain": 0.0318,
+    "gain_ci95": [
+     0.024,
+     0.0398
+    ],
+    "p_one_sided": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.6699,
+    "f1_with": 0.7256,
+    "gain": 0.0557,
+    "gain_ci95": [
+     0.0459,
+     0.0659
+    ],
+    "p_one_sided": 0.0
+   }
+  },
+  "50%": {
+   "sentences_with_noise": 959,
+   "oov_rate_without": 0.1815,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.6902,
+    "f1_with": 0.7659,
+    "gain": 0.0757,
+    "gain_ci95": [
+     0.0648,
+     0.0865
+    ],
+    "p_one_sided": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.6089,
+    "f1_with": 0.7256,
+    "gain": 0.1167,
+    "gain_ci95": [
+     0.1024,
+     0.1308
+    ],
+    "p_one_sided": 0.0
+   }
+  },
+  "100%": {
+   "sentences_with_noise": 1928,
+   "oov_rate_without": 0.3041,
+   "oov_rate_with": 0.0639,
+   "CRF": {
+    "f1_without": 0.589,
+    "f1_with": 0.7659,
+    "gain": 0.1769,
+    "gain_ci95": [
+     0.162,
+     0.1915
+    ],
+    "p_one_sided": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1_without": 0.4629,
+    "f1_with": 0.7256,
+    "gain": 0.2627,
+    "gain_ci95": [
+     0.2451,
+     0.2802
+    ],
+    "p_one_sided": 0.0
+   }
+  }
+ },
+ "rule_ablation": {
+  "unicode_nfc": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7256,
+    "loss_when_off": 0.0
+   }
+  },
+  "whitespace": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7256,
+    "loss_when_off": 0.0
+   }
+  },
+  "invisible_chars": {
+   "oov_rate": 0.1119,
+   "CRF": {
+    "f1": 0.7354,
+    "loss_when_off": 0.0305
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.6759,
+    "loss_when_off": 0.0497
+   }
+  },
+  "zwj_zwnj": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7256,
+    "loss_when_off": 0.0
+   }
+  },
+  "halant_cleanup": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7256,
+    "loss_when_off": 0.0
+   }
+  },
+  "diacritic_dedupe": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7256,
+    "loss_when_off": 0.0
+   }
+  },
+  "vowel_repair": {
+   "oov_rate": 0.1302,
+   "CRF": {
+    "f1": 0.7121,
+    "loss_when_off": 0.0538
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.6498,
+    "loss_when_off": 0.0757
+   }
+  },
+  "visarga_normalize": {
+   "oov_rate": 0.0639,
+   "CRF": {
+    "f1": 0.7659,
+    "loss_when_off": 0.0
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7254,
+    "loss_when_off": 0.0001
+   }
+  },
+  "quotation_normalize": {
+   "oov_rate": 0.0638,
+   "CRF": {
+    "f1": 0.7675,
+    "loss_when_off": -0.0016
+   },
+   "BiLSTM-CRF": {
+    "f1": 0.7263,
+    "loss_when_off": -0.0007
+   }
+  }
+ },
+ "elapsed_s": 705
+}

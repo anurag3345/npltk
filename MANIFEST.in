@@ -1,6 +1,6 @@
-include README.md
+include README.md README_PYPI.md LICENSE NOTICE.md CONTRIBUTING.md
 recursive-include src/npltk/stop_word *.txt
-recursive-include src/npltk/tokenizer/models *.model *.vocab
-recursive-include src/npltk/lemmatizer/data *.json
-recursive-include src/npltk/pos/models *.pth
-recursive-include src/npltk/ner/models *.pth
+recursive-include src/npltk/tokenizer/models *.model
+recursive-include src/npltk/tokenizer/data *.txt
+recursive-include src/npltk/lemmatizer/data *.json *.tsv *.txt
+global-exclude *.pth *.pt *.vocab __pycache__ *.py[cod] .DS_Store

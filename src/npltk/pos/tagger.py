@@ -1,81 +1,56 @@
 from __future__ import annotations
 
-from pathlib import Path
-from typing import List, Sequence, Tuple
+from typing import List, Sequence, Tuple, Union
 
 import torch
 
-from .model import BiLSTMCRF
+from ..models import model_path as _cached_model_path
+from ..tokenizer.types import Token
+
+
+def _as_text(tokens: Sequence[Union[str, Token]]) -> List[str]:
+    return [t.text if isinstance(t, Token) else t for t in tokens]
 
 
 class POSTagger:
+    """Part-of-speech tagger (Nelralec tagset).
+
+    It tags words from the word-mode tokenizer. The model file is downloaded
+    the first time it is needed (see ``npltk.models``); pass ``model_path`` to
+    use a file you already have.
+    """
+
     def __init__(self, model_path: str | None = None, device: str | None = None) -> None:
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = torch.device(device)
+        from .._neural import LoadedTagger  # here, to avoid a circular import
 
-        if model_path is None:
-            model_path = str(Path(__file__).resolve().parent / "models" / "npltk_pos_tagger.pth")
+        self.model_path = str(model_path or _cached_model_path("pos"))
+        self._tagger = LoadedTagger(self.model_path, self.device)
+        self.model = self._tagger.model
+        self.word2idx = self._tagger.word2idx
+        self.char2idx = self._tagger.char2idx
+        self.tags = list(self._tagger.tags)
+        self.tag2idx = {t: i for i, t in enumerate(self.tags)}
+        self.idx2tag = dict(enumerate(self.tags))
 
-        checkpoint = torch.load(model_path, map_location=self.device)
+    def tag(self, tokens: Sequence[Union[str, Token]]) -> List[str]:
+        """Tags for a list of words, one per word.
 
-        self.word2idx = checkpoint["word2idx"]
-        self.char2idx = checkpoint["char2idx"]
-        self.tag2idx = checkpoint["tag2idx"]
-        self.idx2tag = {v: k for k, v in self.tag2idx.items()}
+        The words may be strings or the ``Token`` objects the tokenizer returns.
+        """
+        return self._tagger.tag(_as_text(tokens))
 
-        config = checkpoint.get("config", {})
+    def tag_with_tokens(self, tokens: Sequence[Union[str, Token]]) -> List[Tuple[str, str]]:
+        """(word, tag) pairs for a list of words (strings or ``Token`` objects)."""
+        words = _as_text(tokens)
+        return list(zip(words, self._tagger.tag(words)))
 
-        self.word_pad_idx = self.word2idx["<PAD>"]
-        self.word_unk_idx = self.word2idx["<UNK>"]
-        self.char_pad_idx = self.char2idx["<PAD>"]
-        self.char_unk_idx = self.char2idx["<UNK>"]
+    def tag_text(self, text: str) -> List[Tuple[str, str]]:
+        """Tokenize ``text`` in word mode and tag it."""
+        from ..tokenizer.factory import create_tokenizer
 
-        self.model = BiLSTMCRF(
-            word_vocab_size=len(self.word2idx),
-            char_vocab_size=len(self.char2idx),
-            tagset_size=len(self.tag2idx),
-            word_emb_dim=config.get("word_emb_dim", 100),
-            char_emb_dim=config.get("char_emb_dim", 32),
-            char_cnn_out=config.get("char_cnn_out", 64),
-            char_kernel_size=config.get("char_kernel_size", 3),
-            lstm_hidden_dim=config.get("lstm_hidden_dim", 128),
-            lstm_layers=config.get("lstm_layers", 1),
-            dropout=config.get("dropout", 0.3),
-            word_pad_idx=self.word_pad_idx,
-            char_pad_idx=self.char_pad_idx,
-        )
-
-        self.model.load_state_dict(checkpoint["model_state_dict"])
-        self.model.to(self.device)
-        self.model.eval()
-
-    def _encode_tokens(self, tokens: Sequence[str]):
-        word_ids = [self.word2idx.get(tok, self.word_unk_idx) for tok in tokens]
-        max_word_len = max((len(tok) for tok in tokens), default=1)
-
-        char_ids = []
-        for tok in tokens:
-            chars = [self.char2idx.get(ch, self.char_unk_idx) for ch in tok]
-            chars += [self.char_pad_idx] * (max_word_len - len(chars))
-            char_ids.append(chars)
-
-        words_tensor = torch.tensor([word_ids], dtype=torch.long, device=self.device)
-        chars_tensor = torch.tensor([char_ids], dtype=torch.long, device=self.device)
-        mask = torch.ones((1, len(tokens)), dtype=torch.bool, device=self.device)
-
-        return words_tensor, chars_tensor, mask
-
-    @torch.no_grad()
-    def tag(self, tokens: Sequence[str]) -> List[str]:
-        if not tokens:
-            return []
-
-        words_tensor, chars_tensor, mask = self._encode_tokens(tokens)
-        pred_ids = self.model(words_tensor, chars_tensor, mask=mask)[0]
-        return [self.idx2tag[i] for i in pred_ids]
-
-    @torch.no_grad()
-    def tag_with_tokens(self, tokens: Sequence[str]) -> List[Tuple[str, str]]:
-        pred_tags = self.tag(tokens)
-        return list(zip(tokens, pred_tags))
+        if not hasattr(self, "_tokenizer"):
+            self._tokenizer = create_tokenizer(mode="word")
+        return self.tag_with_tokens([t.text for t in self._tokenizer.tokenize(text)])

@@ -1,0 +1,267 @@
+{
+ "national_corpus": {
+  "sentences": 12000,
+  "verb_tokens": 36496,
+  "verb_tokens_given_verb_lemma_pct": 92.0,
+  "non_verb_tokens": 169704,
+  "non_verb_tokens_given_verb_lemma_pct": 0.32,
+  "word_types": 29534,
+  "lemma_types": 24677,
+  "distinct_words_per_second": 93018
+ },
+ "classification": {
+  "Nepali tweets": {
+   "_n": 12000,
+   "words (rule tokens)": {
+    "macro_f1": 0.6124,
+    "std": 0.0162,
+    "word_types": 27944,
+    "gain_over_words": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "words + lemmatizer": {
+    "macro_f1": 0.6083,
+    "std": 0.0198,
+    "word_types": 17019,
+    "gain_over_words": [
+     -0.0041,
+     0.0275,
+     4
+    ]
+   },
+   "word mode tokens": {
+    "macro_f1": 0.6022,
+    "std": 0.0184,
+    "word_types": 19585,
+    "gain_over_words": [
+     -0.0102,
+     0.009,
+     1
+    ]
+   },
+   "word mode tokens + lemmatizer": {
+    "macro_f1": 0.6042,
+    "std": 0.018,
+    "word_types": 17013,
+    "gain_over_words": [
+     -0.0082,
+     0.02,
+     2
+    ]
+   },
+   "words + Snowball stemmer": {
+    "macro_f1": 0.6093,
+    "std": 0.0133,
+    "word_types": 19178,
+    "gain_over_words": [
+     -0.0031,
+     0.0078,
+     2
+    ]
+   },
+   "words + nepali-stemmer": {
+    "macro_f1": 0.6118,
+    "std": 0.0145,
+    "word_types": 19120,
+    "gain_over_words": [
+     -0.0006,
+     0.0075,
+     2
+    ]
+   }
+  },
+  "Social-media sentiment": {
+   "_n": 5880,
+   "words (rule tokens)": {
+    "macro_f1": 0.6324,
+    "std": 0.0061,
+    "word_types": 16567,
+    "gain_over_words": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "words + lemmatizer": {
+    "macro_f1": 0.6457,
+    "std": 0.0057,
+    "word_types": 12402,
+    "gain_over_words": [
+     0.0133,
+     0.0018,
+     5
+    ]
+   },
+   "word mode tokens": {
+    "macro_f1": 0.6473,
+    "std": 0.0079,
+    "word_types": 14013,
+    "gain_over_words": [
+     0.0149,
+     0.0052,
+     5
+    ]
+   },
+   "word mode tokens + lemmatizer": {
+    "macro_f1": 0.6525,
+    "std": 0.0097,
+    "word_types": 12379,
+    "gain_over_words": [
+     0.0201,
+     0.0041,
+     5
+    ]
+   },
+   "words + Snowball stemmer": {
+    "macro_f1": 0.6342,
+    "std": 0.0069,
+    "word_types": 12929,
+    "gain_over_words": [
+     0.0018,
+     0.0094,
+     3
+    ]
+   },
+   "words + nepali-stemmer": {
+    "macro_f1": 0.6399,
+    "std": 0.0038,
+    "word_types": 13762,
+    "gain_over_words": [
+     0.0075,
+     0.0093,
+     4
+    ]
+   }
+  },
+  "YouTube comments (NepSA)": {
+   "_n": 2894,
+   "words (rule tokens)": {
+    "macro_f1": 0.7588,
+    "std": 0.0077,
+    "word_types": 8122,
+    "gain_over_words": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "words + lemmatizer": {
+    "macro_f1": 0.7609,
+    "std": 0.008,
+    "word_types": 7124,
+    "gain_over_words": [
+     0.0022,
+     0.0153,
+     4
+    ]
+   },
+   "word mode tokens": {
+    "macro_f1": 0.7591,
+    "std": 0.0081,
+    "word_types": 8071,
+    "gain_over_words": [
+     0.0004,
+     0.0045,
+     2
+    ]
+   },
+   "word mode tokens + lemmatizer": {
+    "macro_f1": 0.7601,
+    "std": 0.0081,
+    "word_types": 7120,
+    "gain_over_words": [
+     0.0014,
+     0.0152,
+     4
+    ]
+   },
+   "words + Snowball stemmer": {
+    "macro_f1": 0.7637,
+    "std": 0.0074,
+    "word_types": 7405,
+    "gain_over_words": [
+     0.0049,
+     0.0148,
+     4
+    ]
+   },
+   "words + nepali-stemmer": {
+    "macro_f1": 0.7623,
+    "std": 0.004,
+    "word_types": 7972,
+    "gain_over_words": [
+     0.0035,
+     0.0058,
+     4
+    ]
+   }
+  },
+  "News classification": {
+   "_n": 3540,
+   "words (rule tokens)": {
+    "macro_f1": 0.953,
+    "std": 0.0065,
+    "word_types": 18350,
+    "gain_over_words": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "words + lemmatizer": {
+    "macro_f1": 0.9641,
+    "std": 0.0038,
+    "word_types": 10992,
+    "gain_over_words": [
+     0.0111,
+     0.0045,
+     5
+    ]
+   },
+   "word mode tokens": {
+    "macro_f1": 0.9591,
+    "std": 0.005,
+    "word_types": 12403,
+    "gain_over_words": [
+     0.0061,
+     0.0053,
+     4
+    ]
+   },
+   "word mode tokens + lemmatizer": {
+    "macro_f1": 0.9619,
+    "std": 0.0066,
+    "word_types": 11003,
+    "gain_over_words": [
+     0.0089,
+     0.0054,
+     4
+    ]
+   },
+   "words + Snowball stemmer": {
+    "macro_f1": 0.9598,
+    "std": 0.0046,
+    "word_types": 12779,
+    "gain_over_words": [
+     0.0068,
+     0.0032,
+     5
+    ]
+   },
+   "words + nepali-stemmer": {
+    "macro_f1": 0.9624,
+    "std": 0.007,
+    "word_types": 12245,
+    "gain_over_words": [
+     0.0094,
+     0.0062,
+     4
+    ]
+   }
+  }
+ },
+ "human_check_rows": 400
+}

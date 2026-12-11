@@ -1,0 +1,1234 @@
+{
+ "safety": {
+  "News corpus (project)": {
+   "lines": 4000,
+   "rule": {
+    "tokens_per_line": 16.62,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 249780
+   },
+   "hybrid": {
+    "tokens_per_line": 18.66,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 110245
+   },
+   "word": {
+    "tokens_per_line": 21.23,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 356944
+   },
+   "sentences_per_line": 1.0
+  },
+  "EverestNER": {
+   "lines": 4000,
+   "rule": {
+    "tokens_per_line": 15.8,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 413451
+   },
+   "hybrid": {
+    "tokens_per_line": 17.98,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 128649
+   },
+   "word": {
+    "tokens_per_line": 19.93,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 136660
+   },
+   "sentences_per_line": 1.0
+  },
+  "Nepali Wikipedia": {
+   "lines": 4000,
+   "rule": {
+    "tokens_per_line": 32.95,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 3,
+    "tokens_per_second": 254129
+   },
+   "hybrid": {
+    "tokens_per_line": 39.07,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 3,
+    "tokens_per_second": 98152
+   },
+   "word": {
+    "tokens_per_line": 40.56,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 3,
+    "tokens_per_second": 226894
+   },
+   "sentences_per_line": 2.21
+  },
+  "Nepali tweets": {
+   "lines": 4000,
+   "rule": {
+    "tokens_per_line": 18.66,
+    "offset_errors": 0,
+    "skipped_text": 62,
+    "round_trip_failures": 0,
+    "tokens_per_second": 127146
+   },
+   "hybrid": {
+    "tokens_per_line": 20.93,
+    "offset_errors": 0,
+    "skipped_text": 62,
+    "round_trip_failures": 0,
+    "tokens_per_second": 99302
+   },
+   "word": {
+    "tokens_per_line": 23.24,
+    "offset_errors": 0,
+    "skipped_text": 62,
+    "round_trip_failures": 0,
+    "tokens_per_second": 146905
+   },
+   "sentences_per_line": 1.12
+  },
+  "Social-media sentiment": {
+   "lines": 4000,
+   "rule": {
+    "tokens_per_line": 17.51,
+    "offset_errors": 0,
+    "skipped_text": 68,
+    "round_trip_failures": 68,
+    "tokens_per_second": 268561
+   },
+   "hybrid": {
+    "tokens_per_line": 19.82,
+    "offset_errors": 0,
+    "skipped_text": 68,
+    "round_trip_failures": 68,
+    "tokens_per_second": 134720
+   },
+   "word": {
+    "tokens_per_line": 19.37,
+    "offset_errors": 0,
+    "skipped_text": 68,
+    "round_trip_failures": 68,
+    "tokens_per_second": 136411
+   },
+   "sentences_per_line": 1.39
+  },
+  "YouTube comments (NepSA)": {
+   "lines": 2896,
+   "rule": {
+    "tokens_per_line": 16.2,
+    "offset_errors": 0,
+    "skipped_text": 16,
+    "round_trip_failures": 15,
+    "tokens_per_second": 207581
+   },
+   "hybrid": {
+    "tokens_per_line": 17.83,
+    "offset_errors": 0,
+    "skipped_text": 16,
+    "round_trip_failures": 15,
+    "tokens_per_second": 128895
+   },
+   "word": {
+    "tokens_per_line": 16.24,
+    "offset_errors": 0,
+    "skipped_text": 16,
+    "round_trip_failures": 15,
+    "tokens_per_second": 201575
+   },
+   "sentences_per_line": 1.0
+  },
+  "News classification": {
+   "lines": 3540,
+   "rule": {
+    "tokens_per_line": 32.8,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 190166
+   },
+   "hybrid": {
+    "tokens_per_line": 37.26,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 137580
+   },
+   "word": {
+    "tokens_per_line": 41.05,
+    "offset_errors": 0,
+    "skipped_text": 0,
+    "round_trip_failures": 0,
+    "tokens_per_second": 162560
+   },
+   "sentences_per_line": 2.11
+  }
+ },
+ "patterns": {
+  "News corpus (project)": {
+   "share_pct": {
+    "WORD_DEV": 89.465,
+    "PUNCT": 7.209,
+    "NUM": 3.327
+   },
+   "top": {}
+  },
+  "EverestNER": {
+   "share_pct": {
+    "WORD_DEV": 86.344,
+    "PUNCT": 11.06,
+    "NUM": 2.411,
+    "ABBR": 0.128,
+    "WORD_LAT": 0.043,
+    "SYMBOL": 0.013,
+    "WORD_OTHER": 0.002
+   },
+   "top": {
+    "ABBR": [
+     [
+      "डा.",
+      59
+     ],
+     [
+      "नं.",
+      12
+     ],
+     [
+      "वि.सं.",
+      3
+     ],
+     [
+      "एच.आइ.भी.",
+      1
+     ],
+     [
+      "आ.व.",
+      1
+     ],
+     [
+      "डि.",
+      1
+     ],
+     [
+      "वि.स.",
+      1
+     ],
+     [
+      "स्व.",
+      1
+     ],
+     [
+      "रु.",
+      1
+     ],
+     [
+      "आइ.एम.",
+      1
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "¥",
+      4
+     ],
+     [
+      "¸",
+      4
+     ]
+    ]
+   }
+  },
+  "Nepali Wikipedia": {
+   "share_pct": {
+    "WORD_DEV": 82.814,
+    "PUNCT": 12.576,
+    "NUM": 3.424,
+    "WORD_LAT": 0.866,
+    "ABBR": 0.2,
+    "SYMBOL": 0.068,
+    "WORD_OTHER": 0.041,
+    "URL": 0.006,
+    "HASHTAG": 0.004,
+    "EMAIL": 0.002,
+    "EMOJI": 0.001
+   },
+   "top": {
+    "ABBR": [
+     [
+      "वि.सं.",
+      117
+     ],
+     [
+      "गा.वि.स.",
+      22
+     ],
+     [
+      "नं.",
+      12
+     ],
+     [
+      "डा.",
+      10
+     ],
+     [
+      "कि.मि.",
+      10
+     ],
+     [
+      "वि.स.",
+      7
+     ],
+     [
+      "बि.स.",
+      5
+     ],
+     [
+      "ई.",
+      5
+     ],
+     [
+      "गा.वि.",
+      4
+     ],
+     [
+      "प्रा.",
+      4
+     ],
+     [
+      "ई.पू.",
+      4
+     ],
+     [
+      "मा.वि.",
+      3
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "°",
+      39
+     ],
+     [
+      "•",
+      7
+     ],
+     [
+      "$",
+      6
+     ],
+     [
+      "ಿ",
+      2
+     ],
+     [
+      "₹",
+      2
+     ],
+     [
+      "¥",
+      2
+     ],
+     [
+      "،",
+      2
+     ],
+     [
+      "ਿ",
+      2
+     ],
+     [
+      "ি",
+      2
+     ],
+     [
+      "−",
+      2
+     ],
+     [
+      "■",
+      1
+     ],
+     [
+      "ೂ",
+      1
+     ]
+    ],
+    "EMAIL": [
+     [
+      "sudanbsnt@gmail.com",
+      1
+     ],
+     [
+      "info@rbcl.com.np",
+      1
+     ]
+    ],
+    "URL": [
+     [
+      "https://www.ratopati.com/story/152562/2020/10/26/lalittripursundari",
+      1
+     ],
+     [
+      "http://www.debian.org/",
+      1
+     ],
+     [
+      "https://viaf.org/viaf/sourceID/ISNI%7C000000012146438X",
+      1
+     ],
+     [
+      "www.Dubai.ae",
+      1
+     ],
+     [
+      "https://ne.m.wikipedia.org/wiki/चन्द्रप्रकाश_मैनाली",
+      1
+     ],
+     [
+      "http://www.isni.org/isni/000000012146438X",
+      1
+     ],
+     [
+      "https://m.youtube.com/watch?v=vWXYr220m54",
+      1
+     ],
+     [
+      "http://ieee.li/pdf/essay_maxwells_legacy.pdf",
+      1
+     ]
+    ],
+    "HASHTAG": [
+     [
+      "#EFEFEF",
+      1
+     ],
+     [
+      "#१५",
+      1
+     ],
+     [
+      "#१",
+      1
+     ],
+     [
+      "#२",
+      1
+     ],
+     [
+      "#३",
+      1
+     ]
+    ],
+    "EMOJI": [
+     [
+      "✕",
+      1
+     ]
+    ]
+   }
+  },
+  "Nepali tweets": {
+   "share_pct": {
+    "WORD_DEV": 96.42,
+    "PUNCT": 2.536,
+    "NUM": 0.804,
+    "WORD_LAT": 0.06,
+    "EMOJI": 0.056,
+    "SYMBOL": 0.051,
+    "HASHTAG": 0.038,
+    "ABBR": 0.023,
+    "WORD_OTHER": 0.012,
+    "MENTION": 0.001
+   },
+   "top": {
+    "EMOJI": [
+     [
+      "♡",
+      9
+     ],
+     [
+      "😄",
+      6
+     ],
+     [
+      "😐",
+      3
+     ],
+     [
+      "😁",
+      3
+     ],
+     [
+      "😂",
+      3
+     ],
+     [
+      "😜",
+      3
+     ],
+     [
+      "☺",
+      3
+     ],
+     [
+      "😍",
+      2
+     ],
+     [
+      "😃",
+      2
+     ],
+     [
+      "😊",
+      2
+     ],
+     [
+      "😆",
+      1
+     ],
+     [
+      "😭",
+      1
+     ]
+    ],
+    "HASHTAG": [
+     [
+      "#देउराली",
+      2
+     ],
+     [
+      "#कास्की",
+      2
+     ],
+     [
+      "#थुक्क",
+      1
+     ],
+     [
+      "#जिज्ञासा",
+      1
+     ],
+     [
+      "#भुइचालो",
+      1
+     ],
+     [
+      "#सानोधक्का",
+      1
+     ],
+     [
+      "#नेपाल",
+      1
+     ],
+     [
+      "#महाराष्ट्रदिन",
+      1
+     ],
+     [
+      "#LoveIsInTheAir",
+      1
+     ],
+     [
+      "#भुकम्प",
+      1
+     ],
+     [
+      "#yyouthforblood",
+      1
+     ],
+     [
+      "#चेतना",
+      1
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "⁾",
+      18
+     ],
+     [
+      "›",
+      9
+     ],
+     [
+      "‹",
+      9
+     ],
+     [
+      "�",
+      1
+     ],
+     [
+      "¥",
+      1
+     ]
+    ],
+    "ABBR": [
+     [
+      "डा.",
+      12
+     ],
+     [
+      "रु.",
+      3
+     ],
+     [
+      "के.यु.के.एल.",
+      1
+     ],
+     [
+      "गा.बि.स.",
+      1
+     ]
+    ],
+    "MENTION": [
+     [
+      "@123",
+      1
+     ]
+    ]
+   }
+  },
+  "Social-media sentiment": {
+   "share_pct": {
+    "WORD_DEV": 87.228,
+    "PUNCT": 6.576,
+    "EMOJI": 3.322,
+    "WORD_LAT": 2.061,
+    "NUM": 0.737,
+    "HASHTAG": 0.034,
+    "ABBR": 0.033,
+    "SYMBOL": 0.003,
+    "MENTION": 0.003,
+    "URL": 0.001,
+    "WORD_OTHER": 0.001
+   },
+   "top": {
+    "EMOJI": [
+     [
+      "🙏",
+      655
+     ],
+     [
+      "🇳🇵",
+      369
+     ],
+     [
+      "❤️",
+      174
+     ],
+     [
+      "😍",
+      73
+     ],
+     [
+      "😭",
+      69
+     ],
+     [
+      "🤣",
+      54
+     ],
+     [
+      "👍️",
+      52
+     ],
+     [
+      "👏",
+      51
+     ],
+     [
+      "👌",
+      51
+     ],
+     [
+      "🌹",
+      46
+     ],
+     [
+      "💐",
+      45
+     ],
+     [
+      "💕",
+      37
+     ]
+    ],
+    "ABBR": [
+     [
+      "डा.",
+      15
+     ],
+     [
+      "Dr.",
+      4
+     ],
+     [
+      "बि.क.",
+      1
+     ],
+     [
+      "एम.एन.ओ.",
+      1
+     ],
+     [
+      "रा.प्र.",
+      1
+     ],
+     [
+      "बि.सं.",
+      1
+     ]
+    ],
+    "HASHTAG": [
+     [
+      "#रबि",
+      2
+     ],
+     [
+      "#ghumante",
+      1
+     ],
+     [
+      "#badimalika_bajura_tribeni",
+      1
+     ],
+     [
+      "#सम्पुर्ण",
+      1
+     ],
+     [
+      "#हाम्रो",
+      1
+     ],
+     [
+      "#रवि_लामिछानेको",
+      1
+     ],
+     [
+      "#Comfortable",
+      1
+     ],
+     [
+      "#ल्याडमार्क",
+      1
+     ],
+     [
+      "#दुर्ग",
+      1
+     ],
+     [
+      "#सर्वसाधारणबाट",
+      1
+     ],
+     [
+      "#धेरै_धेरै_माया_",
+      1
+     ],
+     [
+      "#ghumante_team",
+      1
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "؟",
+      1
+     ],
+     [
+      "$",
+      1
+     ]
+    ],
+    "URL": [
+     [
+      "https://youtu.be/0JnskMlTZrA",
+      1
+     ]
+    ],
+    "MENTION": [
+     [
+      "@Dr",
+      1
+     ],
+     [
+      "@Rajesh",
+      1
+     ]
+    ]
+   }
+  },
+  "YouTube comments (NepSA)": {
+   "share_pct": {
+    "WORD_DEV": 89.203,
+    "PUNCT": 8.36,
+    "WORD_LAT": 1.533,
+    "NUM": 0.527,
+    "EMOJI": 0.326,
+    "ABBR": 0.034,
+    "HASHTAG": 0.011,
+    "SYMBOL": 0.004,
+    "WORD_OTHER": 0.002
+   },
+   "top": {
+    "EMOJI": [
+     [
+      "✊",
+      79
+     ],
+     [
+      "🤣",
+      12
+     ],
+     [
+      "✌",
+      11
+     ],
+     [
+      "✋",
+      10
+     ],
+     [
+      "❤️",
+      9
+     ],
+     [
+      "♥",
+      5
+     ],
+     [
+      "♀️",
+      4
+     ],
+     [
+      "🤪",
+      3
+     ],
+     [
+      "🤝",
+      3
+     ],
+     [
+      "♂️",
+      3
+     ],
+     [
+      "☠️",
+      3
+     ],
+     [
+      "✍️",
+      2
+     ]
+    ],
+    "ABBR": [
+     [
+      "डा.",
+      11
+     ],
+     [
+      "Dr.",
+      2
+     ],
+     [
+      "Mr.",
+      1
+     ],
+     [
+      "डि.",
+      1
+     ],
+     [
+      "जि.",
+      1
+     ]
+    ],
+    "HASHTAG": [
+     [
+      "#ज्य",
+      2
+     ],
+     [
+      "#रवि",
+      1
+     ],
+     [
+      "#मेयरको",
+      1
+     ],
+     [
+      "#जय",
+      1
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "´",
+      2
+     ]
+    ]
+   }
+  },
+  "News classification": {
+   "share_pct": {
+    "WORD_DEV": 85.439,
+    "PUNCT": 11.222,
+    "NUM": 3.327,
+    "ABBR": 0.009,
+    "WORD_LAT": 0.002,
+    "SYMBOL": 0.002
+   },
+   "top": {
+    "ABBR": [
+     [
+      "डा.",
+      7
+     ],
+     [
+      "नं.",
+      3
+     ],
+     [
+      "रु.",
+      1
+     ]
+    ],
+    "SYMBOL": [
+     [
+      "†",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "subword": {
+  "News corpus (project)": {
+   "words": 22360,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.138,
+    "words_kept_whole_pct": 87.4,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.881,
+    "words_kept_whole_pct": 27.6,
+    "cuts_inside_syllable_pct": 42.0,
+    "unknown_word_pct": 0.0
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.589,
+    "words_kept_whole_pct": 62.2,
+    "cuts_inside_syllable_pct": 22.8,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.355,
+    "words_kept_whole_pct": 75.5,
+    "cuts_inside_syllable_pct": 26.5,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.379,
+    "words_kept_whole_pct": 71.3,
+    "cuts_inside_syllable_pct": 26.5,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.269,
+    "words_kept_whole_pct": 79.9,
+    "cuts_inside_syllable_pct": 17.3,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.269,
+    "words_kept_whole_pct": 79.9,
+    "cuts_inside_syllable_pct": 17.3,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "EverestNER": {
+   "words": 20392,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.162,
+    "words_kept_whole_pct": 85.3,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.938,
+    "words_kept_whole_pct": 25.8,
+    "cuts_inside_syllable_pct": 43.5,
+    "unknown_word_pct": 0.0
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.633,
+    "words_kept_whole_pct": 59.5,
+    "cuts_inside_syllable_pct": 24.1,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.379,
+    "words_kept_whole_pct": 73.8,
+    "cuts_inside_syllable_pct": 27.2,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.423,
+    "words_kept_whole_pct": 68.4,
+    "cuts_inside_syllable_pct": 28.5,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.292,
+    "words_kept_whole_pct": 78.0,
+    "cuts_inside_syllable_pct": 18.0,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.292,
+    "words_kept_whole_pct": 78.0,
+    "cuts_inside_syllable_pct": 18.0,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "Nepali Wikipedia": {
+   "words": 40119,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.224,
+    "words_kept_whole_pct": 81.3,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.677,
+    "words_kept_whole_pct": 34.4,
+    "cuts_inside_syllable_pct": 44.4,
+    "unknown_word_pct": 0.0
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.698,
+    "words_kept_whole_pct": 57.6,
+    "cuts_inside_syllable_pct": 23.1,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.316,
+    "words_kept_whole_pct": 78.8,
+    "cuts_inside_syllable_pct": 29.1,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.454,
+    "words_kept_whole_pct": 66.9,
+    "cuts_inside_syllable_pct": 29.5,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.374,
+    "words_kept_whole_pct": 74.8,
+    "cuts_inside_syllable_pct": 20.3,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.374,
+    "words_kept_whole_pct": 74.8,
+    "cuts_inside_syllable_pct": 20.3,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "Nepali tweets": {
+   "words": 27173,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.13,
+    "words_kept_whole_pct": 88.2,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.914,
+    "words_kept_whole_pct": 25.2,
+    "cuts_inside_syllable_pct": 41.7,
+    "unknown_word_pct": 0.0
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.735,
+    "words_kept_whole_pct": 56.2,
+    "cuts_inside_syllable_pct": 21.2,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.464,
+    "words_kept_whole_pct": 69.9,
+    "cuts_inside_syllable_pct": 25.9,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.353,
+    "words_kept_whole_pct": 73.1,
+    "cuts_inside_syllable_pct": 29.3,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.431,
+    "words_kept_whole_pct": 73.0,
+    "cuts_inside_syllable_pct": 16.6,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.431,
+    "words_kept_whole_pct": 73.0,
+    "cuts_inside_syllable_pct": 16.6,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "Social-media sentiment": {
+   "words": 21959,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.148,
+    "words_kept_whole_pct": 87.3,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.582,
+    "words_kept_whole_pct": 26.2,
+    "cuts_inside_syllable_pct": 49.9,
+    "unknown_word_pct": 0.02
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.561,
+    "words_kept_whole_pct": 61.3,
+    "cuts_inside_syllable_pct": 31.8,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.368,
+    "words_kept_whole_pct": 73.8,
+    "cuts_inside_syllable_pct": 41.6,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.407,
+    "words_kept_whole_pct": 68.8,
+    "cuts_inside_syllable_pct": 42.1,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.316,
+    "words_kept_whole_pct": 77.3,
+    "cuts_inside_syllable_pct": 30.1,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.316,
+    "words_kept_whole_pct": 77.3,
+    "cuts_inside_syllable_pct": 30.1,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "YouTube comments (NepSA)": {
+   "words": 21700,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.113,
+    "words_kept_whole_pct": 90.4,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.368,
+    "words_kept_whole_pct": 32.0,
+    "cuts_inside_syllable_pct": 52.9,
+    "unknown_word_pct": 0.01
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.508,
+    "words_kept_whole_pct": 65.1,
+    "cuts_inside_syllable_pct": 34.0,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.357,
+    "words_kept_whole_pct": 74.9,
+    "cuts_inside_syllable_pct": 46.9,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.368,
+    "words_kept_whole_pct": 71.4,
+    "cuts_inside_syllable_pct": 50.9,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.302,
+    "words_kept_whole_pct": 78.7,
+    "cuts_inside_syllable_pct": 38.4,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.302,
+    "words_kept_whole_pct": 78.7,
+    "cuts_inside_syllable_pct": 38.4,
+    "unknown_word_pct": 0.0
+   }
+  },
+  "News classification": {
+   "words": 41070,
+   "NPLTK hybrid (64k unigram)": {
+    "pieces_per_word": 1.162,
+    "words_kept_whole_pct": 85.1,
+    "cuts_inside_syllable_pct": 0.0,
+    "unknown_word_pct": 0.0
+   },
+   "mBERT (WordPiece)": {
+    "pieces_per_word": 2.899,
+    "words_kept_whole_pct": 27.3,
+    "cuts_inside_syllable_pct": 45.0,
+    "unknown_word_pct": 0.0
+   },
+   "XLM-R (SentencePiece)": {
+    "pieces_per_word": 1.657,
+    "words_kept_whole_pct": 59.2,
+    "cuts_inside_syllable_pct": 24.5,
+    "unknown_word_pct": 0.0
+   },
+   "MuRIL (WordPiece)": {
+    "pieces_per_word": 1.376,
+    "words_kept_whole_pct": 74.4,
+    "cuts_inside_syllable_pct": 29.8,
+    "unknown_word_pct": 0.0
+   },
+   "IndicBERT v2": {
+    "pieces_per_word": 1.439,
+    "words_kept_whole_pct": 67.7,
+    "cuts_inside_syllable_pct": 28.2,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DeBERTa (Sakonii)": {
+    "pieces_per_word": 1.291,
+    "words_kept_whole_pct": 78.2,
+    "cuts_inside_syllable_pct": 18.8,
+    "unknown_word_pct": 0.0
+   },
+   "Nepali DistilBERT (Sakonii)": {
+    "pieces_per_word": 1.291,
+    "words_kept_whole_pct": 78.2,
+    "cuts_inside_syllable_pct": 18.8,
+    "unknown_word_pct": 0.0
+   }
+  }
+ }
+}

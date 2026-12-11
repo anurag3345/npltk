@@ -1,0 +1,170 @@
+{
+ "UD Nepali-BK": {
+  "_n": 646,
+  "No lemmatizer (word unchanged)": {
+   "lemma_accuracy": 0.5882,
+   "stem_accuracy": 0.5929,
+   "by_pos": {
+    "PRON": 0.6,
+    "NOUN": 0.6125,
+    "DET": 0.9697,
+    "PART": 1.0,
+    "PROPN": 0.5385,
+    "VERB": 0.0909,
+    "AUX": 0.2,
+    "CCONJ": 1.0,
+    "ADV": 0.9206,
+    "ADJ": 0.96,
+    "ADP": 0.8,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 0
+  },
+  "Snowball Nepali stemmer": {
+   "lemma_accuracy": 0.5882,
+   "stem_accuracy": 0.6889,
+   "by_pos": {
+    "PRON": 0.5667,
+    "NOUN": 0.8938,
+    "DET": 0.3333,
+    "PART": 0.9733,
+    "PROPN": 1.0,
+    "VERB": 0.0481,
+    "AUX": 0.0,
+    "CCONJ": 1.0,
+    "ADV": 0.6984,
+    "ADJ": 0.92,
+    "ADP": 0.4,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 65
+  },
+  "nepali-stemmer (Koirala and Shakya dictionary)": {
+   "lemma_accuracy": 0.6858,
+   "stem_accuracy": 0.6904,
+   "by_pos": {
+    "PRON": 0.7,
+    "NOUN": 1.0,
+    "DET": 0.9697,
+    "PART": 1.0,
+    "PROPN": 1.0,
+    "VERB": 0.0909,
+    "AUX": 0.2,
+    "CCONJ": 1.0,
+    "ADV": 0.8254,
+    "ADJ": 0.84,
+    "ADP": 1.0,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 14
+  },
+  "NPLTK 0.3.3 patch": {
+   "lemma_accuracy": 0.7229,
+   "stem_accuracy": 0.7477,
+   "by_pos": {
+    "PRON": 0.7333,
+    "NOUN": 0.9375,
+    "DET": 0.9697,
+    "PART": 0.96,
+    "PROPN": 0.8462,
+    "VERB": 0.2406,
+    "AUX": 0.4,
+    "CCONJ": 1.0,
+    "ADV": 0.9206,
+    "ADJ": 0.96,
+    "ADP": 0.8,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 25
+  },
+  "NPLTK before (0.3.0)": {
+   "lemma_accuracy": 0.7152,
+   "stem_accuracy": 0.7399,
+   "by_pos": {
+    "PRON": 0.7333,
+    "NOUN": 0.9187,
+    "DET": 0.9697,
+    "PART": 0.96,
+    "PROPN": 0.8462,
+    "VERB": 0.2406,
+    "AUX": 0.4,
+    "CCONJ": 1.0,
+    "ADV": 0.873,
+    "ADJ": 0.96,
+    "ADP": 1.0,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 28
+  },
+  "NPLTK new": {
+   "lemma_accuracy": 0.8978,
+   "stem_accuracy": 0.9025,
+   "by_pos": {
+    "PRON": 0.7667,
+    "NOUN": 0.9938,
+    "DET": 0.9697,
+    "PART": 0.9867,
+    "PROPN": 1.0,
+    "VERB": 0.738,
+    "AUX": 0.7,
+    "CCONJ": 1.0,
+    "ADV": 0.9365,
+    "ADJ": 1.0,
+    "ADP": 1.0,
+    "INTJ": 1.0
+   },
+   "correct_words_damaged": 20
+  }
+ },
+ "Affix set": {
+  "_n": 3401,
+  "No lemmatizer (word unchanged)": {
+   "lemma_accuracy": 0.0003,
+   "stem_accuracy": 0.0006,
+   "by_pos": {
+    "AFFIX": 0.0003
+   },
+   "correct_words_damaged": 0
+  },
+  "Snowball Nepali stemmer": {
+   "lemma_accuracy": 0.269,
+   "stem_accuracy": 0.2723,
+   "by_pos": {
+    "AFFIX": 0.269
+   },
+   "correct_words_damaged": 0
+  },
+  "nepali-stemmer (Koirala and Shakya dictionary)": {
+   "lemma_accuracy": 0.7418,
+   "stem_accuracy": 0.7427,
+   "by_pos": {
+    "AFFIX": 0.7418
+   },
+   "correct_words_damaged": 0
+  },
+  "NPLTK 0.3.3 patch": {
+   "lemma_accuracy": 0.3314,
+   "stem_accuracy": 0.3346,
+   "by_pos": {
+    "AFFIX": 0.3314
+   },
+   "correct_words_damaged": 0
+  },
+  "NPLTK before (0.3.0)": {
+   "lemma_accuracy": 0.2285,
+   "stem_accuracy": 0.2317,
+   "by_pos": {
+    "AFFIX": 0.2285
+   },
+   "correct_words_damaged": 0
+  },
+  "NPLTK new": {
+   "lemma_accuracy": 0.8148,
+   "stem_accuracy": 0.91,
+   "by_pos": {
+    "AFFIX": 0.8148
+   },
+   "correct_words_damaged": 0
+  }
+ }
+}

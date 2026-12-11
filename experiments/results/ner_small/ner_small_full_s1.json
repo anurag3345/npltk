@@ -1,0 +1,152 @@
+{
+ "name": "ner_small_full_s1",
+ "variant": "full",
+ "seed": 1,
+ "params": 5768554,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 7.3099,
+   "dev_micro_f1": 0.6504,
+   "elapsed_s": 164
+  },
+  {
+   "epoch": 2,
+   "train_loss": 3.6525,
+   "dev_micro_f1": 0.7382,
+   "elapsed_s": 356
+  },
+  {
+   "epoch": 3,
+   "train_loss": 2.6406,
+   "dev_micro_f1": 0.7943,
+   "elapsed_s": 543
+  },
+  {
+   "epoch": 4,
+   "train_loss": 2.0434,
+   "dev_micro_f1": 0.8093,
+   "elapsed_s": 782
+  },
+  {
+   "epoch": 5,
+   "train_loss": 1.706,
+   "dev_micro_f1": 0.8388,
+   "elapsed_s": 979
+  },
+  {
+   "epoch": 6,
+   "train_loss": 1.3916,
+   "dev_micro_f1": 0.8477,
+   "elapsed_s": 1092
+  },
+  {
+   "epoch": 7,
+   "train_loss": 1.224,
+   "dev_micro_f1": 0.8604,
+   "elapsed_s": 1310
+  },
+  {
+   "epoch": 8,
+   "train_loss": 1.0551,
+   "dev_micro_f1": 0.8588,
+   "elapsed_s": 1402
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.9299,
+   "dev_micro_f1": 0.8653,
+   "elapsed_s": 1594
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.8347,
+   "dev_micro_f1": 0.8732,
+   "elapsed_s": 1787
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.7408,
+   "dev_micro_f1": 0.8755,
+   "elapsed_s": 2038
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.6836,
+   "dev_micro_f1": 0.8795,
+   "elapsed_s": 2134
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.6339,
+   "dev_micro_f1": 0.8817,
+   "elapsed_s": 2207
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.5854,
+   "dev_micro_f1": 0.8827,
+   "elapsed_s": 2354
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.5397,
+   "dev_micro_f1": 0.8751,
+   "elapsed_s": 2656
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.489,
+   "dev_micro_f1": 0.8816,
+   "elapsed_s": 2747
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.4622,
+   "dev_micro_f1": 0.8776,
+   "elapsed_s": 2963
+  }
+ ],
+ "best_epoch": 14,
+ "test_tokens_per_second": 3648,
+ "train_time_s": 2975,
+ "dev_micro_f1": 0.8827,
+ "test": {
+  "micro_f1": 0.8377693282636248,
+  "micro_p": 0.8691650230111768,
+  "micro_r": 0.8085626911314985,
+  "macro_f1": 0.7562252089727928,
+  "per_type": {
+   "PER": {
+    "p": 0.9181636726546906,
+    "r": 0.8251121076233184,
+    "f1": 0.8691544638639584,
+    "support": 1115.0
+   },
+   "LOC": {
+    "p": 0.8109137055837563,
+    "r": 0.7898640296662547,
+    "f1": 0.8002504696305573,
+    "support": 809.0
+   },
+   "ORG": {
+    "p": 0.8315789473684211,
+    "r": 0.7734265734265734,
+    "f1": 0.8014492753623188,
+    "support": 715.0
+   },
+   "DATE": {
+    "p": 0.9327272727272727,
+    "r": 0.8968531468531469,
+    "f1": 0.9144385026737967,
+    "support": 572.0
+   },
+   "EVENT": {
+    "p": 0.5135135135135135,
+    "r": 0.3220338983050847,
+    "f1": 0.3958333333333333,
+    "support": 59.0
+   }
+  }
+ }
+}

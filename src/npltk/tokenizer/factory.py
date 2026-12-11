@@ -4,9 +4,10 @@ from typing import Callable, Literal, Optional, Union
 
 from .hybrid_tokenizer import NepaliHybridTokenizer
 from .tokenizer import NepaliTokenizer
+from .word_segmenter import NepaliWordSegmenter
 
-TokenizerMode = Literal["hybrid", "rule"]
-TokenizerLike = Union[NepaliTokenizer, NepaliHybridTokenizer]
+TokenizerMode = Literal["hybrid", "rule", "word"]
+TokenizerLike = Union[NepaliTokenizer, NepaliHybridTokenizer, NepaliWordSegmenter]
 
 
 def create_tokenizer(
@@ -24,9 +25,13 @@ def create_tokenizer(
 
     Parameters
     ----------
-    mode : {"hybrid", "rule"}
-        ``hybrid`` (default) uses SentencePiece-backed tokenization.
-        ``rule`` uses pure rule-based tokenization.
+    mode : {"hybrid", "rule", "word"}
+        ``rule`` cuts text into words, numbers, punctuation, URLs and so on.
+        ``word`` does the same and also splits attached case markers and the
+        plural off words (नेपालको -> नेपाल को); this is the tokenization the
+        POS and NER taggers work on.
+        ``hybrid`` (default) further cuts Devanagari words into SentencePiece
+        sub-word pieces, for use as neural-model input.
     split_into_sentences : bool
         Enable sentence grouping for ``tokenize_sentences``.
     keep_punct : bool
@@ -46,8 +51,14 @@ def create_tokenizer(
             keep_punct=keep_punct,
         )
 
+    if mode == "word":
+        return NepaliWordSegmenter(
+            split_into_sentences=split_into_sentences,
+            keep_punct=keep_punct,
+        )
+
     if mode != "hybrid":
-        raise ValueError("mode must be either 'hybrid' or 'rule'")
+        raise ValueError("mode must be one of 'hybrid', 'rule' or 'word'")
 
     try:
         return NepaliHybridTokenizer(
@@ -57,9 +68,16 @@ def create_tokenizer(
             subword=subword,
             preprocess=preprocess,
         )
-    except Exception:
+    except Exception as exc:
         if not fallback_to_rule:
             raise
+        import warnings
+        warnings.warn(
+            f"Hybrid tokenizer unavailable ({exc!r}); falling back to rule mode. "
+            "Results will differ from the hybrid tokenizer.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
         return NepaliTokenizer(
             split_into_sentences=split_into_sentences,
             keep_punct=keep_punct,

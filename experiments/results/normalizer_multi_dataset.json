@@ -1,0 +1,921 @@
+{
+ "intrinsic": {
+  "News corpus (project)": {
+   "lines": 206964,
+   "changed_pct": 2.04,
+   "rule_pct": {
+    "vowel_repair": 1.09,
+    "diacritic_dedupe": 0.444,
+    "quotation_normalize": 0.266,
+    "visarga_normalize": 0.24,
+    "halant_cleanup": 0.017,
+    "zwj_zwnj_cleanup": 0.001
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 200165,
+   "word_types_after": 198145,
+   "types_merged_pct": 1.01,
+   "changed_word_tokens": 4705,
+   "changed_words_attested_pct": 93.8,
+   "examples": {
+    "visarga_normalize": [
+     "पुन → पुनः",
+     "दु:ख → दुःख",
+     "नि:शुल्क → निःशुल्क",
+     "प्राय → प्रायः"
+    ],
+    "vowel_repair": [
+     "अर्काे → अर्को",
+     "याे → यो",
+     "भएकाे → भएको",
+     "काठमाडाैं → काठमाडौं"
+    ],
+    "diacritic_dedupe": [
+     "गर्दैै → गर्दै",
+     "नंं → नं",
+     "काठमाडौंं → काठमाडौं",
+     "दुुई → दुई"
+    ],
+    "halant_cleanup": [
+     "छन्् → छन्",
+     "विद्युत्् → विद्युत्",
+     "भेट््थें → भेट्थें",
+     "वडर््सवर्थलाई → वडर्सवर्थलाई"
+    ],
+    "zwj_zwnj_cleanup": [
+     "‍भ्रष्टाचार → भ्रष्टाचार",
+     "११२‍.९९ → ११२.९९"
+    ]
+   },
+   "lines_per_second": 10429,
+   "genre": "news, pre-cleaned",
+   "social_preset_changed_pct": 1.41
+  },
+  "EverestNER": {
+   "lines": 15798,
+   "changed_pct": 12.96,
+   "rule_pct": {
+    "quotation_normalize": 9.406,
+    "whitespace_normalize": 3.469,
+    "visarga_normalize": 0.291,
+    "vowel_repair": 0.209,
+    "diacritic_dedupe": 0.101,
+    "zwj_zwnj_cleanup": 0.095,
+    "unicode_nfc": 0.013,
+    "halant_cleanup": 0.006
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 38382,
+   "word_types_after": 38313,
+   "types_merged_pct": 0.18,
+   "changed_word_tokens": 252,
+   "changed_words_attested_pct": 49.2,
+   "examples": {
+    "vowel_repair": [
+     "थियोे → थियो",
+     "गरेकाे → गरेको",
+     "रहेकाे → रहेको",
+     "रहेकोे → रहेको"
+    ],
+    "diacritic_dedupe": [
+     "२०३२ैै → २०३२ै",
+     "मृत्युु → मृत्यु",
+     "सुुन्तलाको → सुन्तलाको",
+     "गरिएकोे → गरिएको"
+    ],
+    "visarga_normalize": [
+     "पुन → पुनः",
+     "दु:ख → दुःख",
+     "अन्तत → अन्ततः",
+     "स्वत → स्वतः"
+    ],
+    "zwj_zwnj_cleanup": [
+     "‍४१.२ → ४१.२",
+     "मा‍‍‍‍‍ओवादी → माओवादी",
+     "‌ओछ्याएर → ओछ्याएर",
+     "काँडा‍ → काँडा"
+    ],
+    "halant_cleanup": [
+     "अङ््ग्रेजी → अङ्ग्रेजी"
+    ],
+    "unicode_nfc": [
+     "बजफ़ीडले → बजफ़ीडले",
+     "साँघुऱ्याउन → साँघुऱ्याउन"
+    ]
+   },
+   "lines_per_second": 10269,
+   "genre": "news, curated benchmark",
+   "social_preset_changed_pct": 13.03
+  },
+  "Nepali Wikipedia": {
+   "lines": 190497,
+   "changed_pct": 14.24,
+   "rule_pct": {
+    "whitespace_normalize": 11.047,
+    "quotation_normalize": 1.133,
+    "vowel_repair": 0.942,
+    "visarga_normalize": 0.921,
+    "zwj_zwnj_cleanup": 0.584,
+    "diacritic_dedupe": 0.403,
+    "remove_invisible_chars": 0.205,
+    "halant_cleanup": 0.035
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 426634,
+   "word_types_after": 424645,
+   "types_merged_pct": 0.47,
+   "changed_word_tokens": 8246,
+   "changed_words_attested_pct": 80.2,
+   "examples": {
+    "vowel_repair": [
+     "थियोे → थियो",
+     "रहेकोे → रहेको",
+     "अौँ → औँ",
+     "अौसत → औसत"
+    ],
+    "visarga_normalize": [
+     "पुन → पुनः",
+     "प्राय → प्रायः",
+     "अत → अतः",
+     "क्रमश → क्रमशः"
+    ],
+    "zwj_zwnj_cleanup": [
+     "बन्द‌ै → बन्दै",
+     "भएक‍ → भएक",
+     "स‌ं → सं",
+     "गरिएक‍ → गरिएक"
+    ],
+    "diacritic_dedupe": [
+     "थिएँँ → थिएँ",
+     "बाँँकी → बाँकी",
+     "वि.संं → वि.सं",
+     "यहाँँको → यहाँको"
+    ],
+    "remove_invisible_chars": [
+     "गाउँपालिकाहरू‎ → गाउँपालिकाहरू",
+     "नगरपालिकाहरू‎ → नगरपालिकाहरू",
+     "अभिनेत्रीहरू‎ → अभिनेत्रीहरू",
+     "कथासङ्ग्रह‎मा → कथासङ्ग्रहमा"
+    ],
+    "halant_cleanup": [
+     "छन्् → छन्",
+     "संवत्् → संवत्",
+     "परिषद्् → परिषद्",
+     "पुर्णिमा(जनैपुणर््िामा → पुर्णिमा(जनैपुणर्िामा"
+    ]
+   },
+   "lines_per_second": 4823,
+   "genre": "encyclopedic",
+   "social_preset_changed_pct": 14.54
+  },
+  "Nepali tweets": {
+   "lines": 45345,
+   "changed_pct": 7.41,
+   "rule_pct": {
+    "whitespace_normalize": 4.422,
+    "vowel_repair": 3.376,
+    "remove_invisible_chars": 1.863,
+    "quotation_normalize": 0.726,
+    "diacritic_dedupe": 0.366,
+    "visarga_normalize": 0.119,
+    "unicode_nfc": 0.04,
+    "zwj_zwnj_cleanup": 0.018,
+    "halant_cleanup": 0.007
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 69922,
+   "word_types_after": 68911,
+   "types_merged_pct": 1.45,
+   "changed_word_tokens": 2875,
+   "changed_words_attested_pct": 91.4,
+   "examples": {
+    "vowel_repair": [
+     "काे → को",
+     "काेराेना → कोरोना",
+     "हाे → हो",
+     "भएकाे → भएको"
+    ],
+    "diacritic_dedupe": [
+     "मृत्युु → मृत्यु",
+     "हुुनुपर्छ → हुनुपर्छ",
+     "हेटौंँडाबाटै → हेटौंडाबाटै",
+     "दुुई → दुई"
+    ],
+    "halant_cleanup": [
+     "होस्् → होस्",
+     "दु््ख → दु्ख",
+     "घमण्ड/अहम््ता → घमण्ड/अहम्ता"
+    ],
+    "remove_invisible_chars": [
+     "​​कोरोना → कोरोना",
+     "​​कोभिड–१९ → कोभिड–१९",
+     "​​संक्रमण → संक्रमण",
+     "सानाे → सानो"
+    ],
+    "visarga_normalize": [
+     "पुन → पुनः",
+     "नि:शुल्क → निःशुल्क",
+     "दु:ख → दुःख",
+     "दु:खद → दुःखद"
+    ],
+    "zwj_zwnj_cleanup": [
+     "डा‍ → डा",
+     "स‌सदहरुकाे → ससदहरुको",
+     "भएकाे → भएको",
+     "विपत‍्सँग → विपत्सँग"
+    ],
+    "unicode_nfc": [
+     "जोड़ी → जोड़ी",
+     "मोड़िये → मोड़िये",
+     "तोड़ीये → तोड़ीये",
+     "सुन्ने,पढ़ने → सुन्ने,पढ़ने"
+    ]
+   },
+   "lines_per_second": 8356,
+   "genre": "social media",
+   "social_preset_changed_pct": 4.11
+  },
+  "Social-media sentiment": {
+   "lines": 5880,
+   "changed_pct": 25.8,
+   "rule_pct": {
+    "whitespace_normalize": 20.374,
+    "vowel_repair": 8.554,
+    "zwj_zwnj_cleanup": 0.391,
+    "quotation_normalize": 0.221,
+    "visarga_normalize": 0.221,
+    "diacritic_dedupe": 0.221,
+    "unicode_nfc": 0.17,
+    "halant_cleanup": 0.034
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 20270,
+   "word_types_after": 19846,
+   "types_merged_pct": 2.09,
+   "changed_word_tokens": 1453,
+   "changed_words_attested_pct": 82.5,
+   "examples": {
+    "vowel_repair": [
+     "काे → को",
+     "याे → यो",
+     "हाे → हो",
+     "हाेला → होला"
+    ],
+    "halant_cleanup": [
+     "गरेछन्् → गरेछन्",
+     "छन्् → छन्"
+    ],
+    "zwj_zwnj_cleanup": [
+     "नभ‌ई → नभई",
+     "‌धस्दैन → धस्दैन",
+     "तन‌मन → तनमन",
+     "सिरियस‌ → सिरियस"
+    ],
+    "diacritic_dedupe": [
+     "भाेगनु → भोगनु",
+     "नभेेटेर → नभेटेर",
+     "रााजनिति → राजनिति",
+     "याे → यो"
+    ],
+    "visarga_normalize": [
+     "दु:ख → दुःख",
+     "पुन → पुनः",
+     "दु:खमा → दुःखमा",
+     "दु:खी → दुःखी"
+    ],
+    "unicode_nfc": [
+     "फ़ेरि → फ़ेरि",
+     "क्विज़ → क्विज़",
+     "लिड़देल्ले → लिड़देल्ले",
+     "सर,सत़्को → सर,सत़्को"
+    ]
+   },
+   "lines_per_second": 8393,
+   "genre": "social media",
+   "social_preset_changed_pct": 34.93
+  },
+  "YouTube comments (NepSA)": {
+   "lines": 2894,
+   "changed_pct": 10.06,
+   "rule_pct": {
+    "vowel_repair": 9.502,
+    "zwj_zwnj_cleanup": 0.207,
+    "unicode_nfc": 0.104,
+    "quotation_normalize": 0.104,
+    "diacritic_dedupe": 0.069,
+    "whitespace_normalize": 0.069
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 9425,
+   "word_types_after": 9267,
+   "types_merged_pct": 1.68,
+   "changed_word_tokens": 715,
+   "changed_words_attested_pct": 86.4,
+   "examples": {
+    "vowel_repair": [
+     "हाे → हो",
+     "याे → यो",
+     "काे → को",
+     "चाेर → चोर"
+    ],
+    "unicode_nfc": [
+     "कड़ा → कड़ा",
+     "टुड़ीखेल → टुड़ीखेल",
+     "कंलड़कित → कंलड़कित"
+    ],
+    "diacritic_dedupe": [
+     "मृत्युु → मृत्यु",
+     "सिधाान्त → सिधान्त"
+    ],
+    "zwj_zwnj_cleanup": [
+     "‍♂️ → ♂️",
+     "‍♀️ → ♀️",
+     "‍♀️✋✋ → ♀️✋✋",
+     "हाई‌ → हाई"
+    ]
+   },
+   "lines_per_second": 12385,
+   "genre": "social media, pre-tokenized",
+   "social_preset_changed_pct": 11.44
+  },
+  "News classification": {
+   "lines": 3621,
+   "changed_pct": 98.87,
+   "rule_pct": {
+    "whitespace_normalize": 99.144,
+    "quotation_normalize": 21.817,
+    "visarga_normalize": 2.292,
+    "vowel_repair": 0.911,
+    "diacritic_dedupe": 0.552,
+    "zwj_zwnj_cleanup": 0.11,
+    "halant_cleanup": 0.028
+   },
+   "not_idempotent": 0,
+   "lines_losing_letters_or_digits": 0,
+   "word_types_before": 21330,
+   "word_types_after": 21284,
+   "types_merged_pct": 0.22,
+   "changed_word_tokens": 188,
+   "changed_words_attested_pct": 79.8,
+   "examples": {
+    "diacritic_dedupe": [
+     "लालीगुराास → लालीगुरास",
+     "निर्धाारण → निर्धारण",
+     "घान्द्रुुक → घान्द्रुक",
+     "संंघले → संघले"
+    ],
+    "visarga_normalize": [
+     "प्राय → प्रायः",
+     "पुन → पुनः",
+     "अन्तत → अन्ततः",
+     "सम्भवत → सम्भवतः"
+    ],
+    "vowel_repair": [
+     "पहिलाे → पहिलो",
+     "पर्थ्याे → पर्थ्यो",
+     "गरेकाे → गरेको",
+     "पाँचाैं → पाँचौं"
+    ],
+    "halant_cleanup": [
+     "स्पोटर््स → स्पोटर्स"
+    ],
+    "zwj_zwnj_cleanup": [
+     "पुर‍्‍याएका → पुर्‍याएका",
+     "‌औं → औं",
+     "अ‍ैजवाल → अैजवाल"
+    ]
+   },
+   "lines_per_second": 2324,
+   "genre": "news articles",
+   "social_preset_changed_pct": 99.75
+  }
+ },
+ "classification": {
+  "Nepali tweets": {
+   "as is, no normalizer": {
+    "accuracy": 0.7569,
+    "macro_f1": 0.693,
+    "macro_f1_std": 0.007,
+    "train_vocab": 64741,
+    "oov_rate": 0.0599,
+    "_f1_folds": [
+     0.6863346237421669,
+     0.6867553834388346,
+     0.7023955060813429,
+     0.6888406021454577,
+     0.7004897743757524
+    ]
+   },
+   "as is, default normalizer": {
+    "accuracy": 0.7578,
+    "macro_f1": 0.6932,
+    "macro_f1_std": 0.0053,
+    "train_vocab": 63870,
+    "oov_rate": 0.0589,
+    "_f1_folds": [
+     0.6899594705254435,
+     0.6881617032851026,
+     0.7007280370805583,
+     0.6886063875459469,
+     0.6983921952336056
+    ]
+   },
+   "as is, social preset": {
+    "accuracy": 0.7589,
+    "macro_f1": 0.6967,
+    "macro_f1_std": 0.0058,
+    "train_vocab": 63808,
+    "oov_rate": 0.0588,
+    "_f1_folds": [
+     0.6925445780649884,
+     0.6929720358351293,
+     0.7072602442506714,
+     0.6921156210770318,
+     0.6984500840955494
+    ]
+   },
+   "noise 25% (train and test), no normalizer": {
+    "accuracy": 0.7428,
+    "macro_f1": 0.677,
+    "macro_f1_std": 0.0037,
+    "train_vocab": 88600,
+    "oov_rate": 0.091,
+    "_f1_folds": [
+     0.6734493512756551,
+     0.6773076087972787,
+     0.6818507049625183,
+     0.6722439554581336,
+     0.6799981305211196
+    ]
+   },
+   "noise 25% (train and test), default normalizer": {
+    "accuracy": 0.7578,
+    "macro_f1": 0.6932,
+    "macro_f1_std": 0.0053,
+    "train_vocab": 63870,
+    "oov_rate": 0.0589,
+    "_f1_folds": [
+     0.6899594705254435,
+     0.6881617032851026,
+     0.7007280370805583,
+     0.6886063875459469,
+     0.6983921952336056
+    ]
+   },
+   "noise in test only, no normalizer": {
+    "accuracy": 0.6965,
+    "macro_f1": 0.632,
+    "macro_f1_std": 0.0096,
+    "train_vocab": 64741,
+    "oov_rate": 0.3107,
+    "_f1_folds": [
+     0.6235318050918498,
+     0.6205515365950725,
+     0.6467498090214674,
+     0.6308992286344433,
+     0.6382029458936567
+    ]
+   },
+   "noise in test only, default normalizer": {
+    "accuracy": 0.7578,
+    "macro_f1": 0.6932,
+    "macro_f1_std": 0.0053,
+    "train_vocab": 63870,
+    "oov_rate": 0.0589,
+    "_f1_folds": [
+     0.6899594705254435,
+     0.6881617032851026,
+     0.7007280370805583,
+     0.6886063875459469,
+     0.6983921952336056
+    ]
+   },
+   "_gain_as_is_default": {
+    "mean": 0.0002,
+    "std": 0.0021,
+    "folds_improved": 2,
+    "folds": 5
+   },
+   "_gain_as_is_social": {
+    "mean": 0.0037,
+    "std": 0.0031,
+    "folds_improved": 4,
+    "folds": 5
+   },
+   "_gain_noise25": {
+    "mean": 0.0162,
+    "std": 0.0029,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_gain_noise_test_only": {
+    "mean": 0.0612,
+    "std": 0.0052,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_n": 44269,
+   "_classes": {
+    "-1": 13598,
+    "1": 15634,
+    "0": 14067,
+    "2": 970
+   }
+  },
+  "Social-media sentiment": {
+   "as is, no normalizer": {
+    "accuracy": 0.6651,
+    "macro_f1": 0.6255,
+    "macro_f1_std": 0.008,
+    "train_vocab": 18764,
+    "oov_rate": 0.1835,
+    "_f1_folds": [
+     0.6224617184704626,
+     0.6409000780657447,
+     0.6228243441269855,
+     0.6235843125973043,
+     0.6175409106273221
+    ]
+   },
+   "as is, default normalizer": {
+    "accuracy": 0.6643,
+    "macro_f1": 0.6246,
+    "macro_f1_std": 0.0072,
+    "train_vocab": 18405,
+    "oov_rate": 0.1793,
+    "_f1_folds": [
+     0.6218035774114404,
+     0.6367396300056233,
+     0.6281785153128072,
+     0.615974509562907,
+     0.6202827579618909
+    ]
+   },
+   "as is, social preset": {
+    "accuracy": 0.6653,
+    "macro_f1": 0.6259,
+    "macro_f1_std": 0.0071,
+    "train_vocab": 18281,
+    "oov_rate": 0.1776,
+    "_f1_folds": [
+     0.6298031786446605,
+     0.6378866356874404,
+     0.622915029712883,
+     0.619110868881934,
+     0.6195510234253239
+    ]
+   },
+   "noise 25% (train and test), no normalizer": {
+    "accuracy": 0.6612,
+    "macro_f1": 0.6215,
+    "macro_f1_std": 0.0106,
+    "train_vocab": 21399,
+    "oov_rate": 0.2167,
+    "_f1_folds": [
+     0.6125246619171089,
+     0.6369210800157578,
+     0.6080081437886693,
+     0.6204647942763392,
+     0.6293828277597289
+    ]
+   },
+   "noise 25% (train and test), default normalizer": {
+    "accuracy": 0.6643,
+    "macro_f1": 0.6246,
+    "macro_f1_std": 0.0072,
+    "train_vocab": 18405,
+    "oov_rate": 0.1793,
+    "_f1_folds": [
+     0.6218035774114404,
+     0.6367396300056233,
+     0.6281785153128072,
+     0.615974509562907,
+     0.6202827579618909
+    ]
+   },
+   "noise in test only, no normalizer": {
+    "accuracy": 0.6384,
+    "macro_f1": 0.606,
+    "macro_f1_std": 0.0049,
+    "train_vocab": 18764,
+    "oov_rate": 0.359,
+    "_f1_folds": [
+     0.6011985956996581,
+     0.6136370531549232,
+     0.600852235271165,
+     0.6052824244509329,
+     0.6091411542235609
+    ]
+   },
+   "noise in test only, default normalizer": {
+    "accuracy": 0.6643,
+    "macro_f1": 0.6246,
+    "macro_f1_std": 0.0072,
+    "train_vocab": 18405,
+    "oov_rate": 0.1793,
+    "_f1_folds": [
+     0.6218035774114404,
+     0.6367396300056233,
+     0.6281785153128072,
+     0.615974509562907,
+     0.6202827579618909
+    ]
+   },
+   "_gain_as_is_default": {
+    "mean": -0.0009,
+    "std": 0.0046,
+    "folds_improved": 2,
+    "folds": 5
+   },
+   "_gain_as_is_social": {
+    "mean": 0.0004,
+    "std": 0.0042,
+    "folds_improved": 3,
+    "folds": 5
+   },
+   "_gain_noise25": {
+    "mean": 0.0031,
+    "std": 0.0105,
+    "folds_improved": 2,
+    "folds": 5
+   },
+   "_gain_noise_test_only": {
+    "mean": 0.0186,
+    "std": 0.0066,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_n": 5880,
+   "_classes": {
+    "2": 1359,
+    "1": 2616,
+    "0": 1905
+   }
+  },
+  "YouTube comments (NepSA)": {
+   "as is, no normalizer": {
+    "accuracy": 0.765,
+    "macro_f1": 0.7633,
+    "macro_f1_std": 0.0169,
+    "train_vocab": 8173,
+    "oov_rate": 0.1513,
+    "_f1_folds": [
+     0.7502755547035991,
+     0.7913713997453697,
+     0.7702380952380952,
+     0.7427716578267374,
+     0.7616566586903848
+    ]
+   },
+   "as is, default normalizer": {
+    "accuracy": 0.7668,
+    "macro_f1": 0.7651,
+    "macro_f1_std": 0.0174,
+    "train_vocab": 8040,
+    "oov_rate": 0.1483,
+    "_f1_folds": [
+     0.7468071596300379,
+     0.7931677298311445,
+     0.7687039890429721,
+     0.7464705793534554,
+     0.7701706188548294
+    ]
+   },
+   "as is, social preset": {
+    "accuracy": 0.7664,
+    "macro_f1": 0.7647,
+    "macro_f1_std": 0.0173,
+    "train_vocab": 8035,
+    "oov_rate": 0.1481,
+    "_f1_folds": [
+     0.7468071596300379,
+     0.7931677298311445,
+     0.7670313963823296,
+     0.7464705793534554,
+     0.7701706188548294
+    ]
+   },
+   "noise 25% (train and test), no normalizer": {
+    "accuracy": 0.7561,
+    "macro_f1": 0.7543,
+    "macro_f1_std": 0.0189,
+    "train_vocab": 9214,
+    "oov_rate": 0.1782,
+    "_f1_folds": [
+     0.7296918767507004,
+     0.7671600403341976,
+     0.7720479291701353,
+     0.732686173984677,
+     0.7697628100669925
+    ]
+   },
+   "noise 25% (train and test), default normalizer": {
+    "accuracy": 0.7668,
+    "macro_f1": 0.7651,
+    "macro_f1_std": 0.0174,
+    "train_vocab": 8040,
+    "oov_rate": 0.1483,
+    "_f1_folds": [
+     0.7468071596300379,
+     0.7931677298311445,
+     0.7687039890429721,
+     0.7464705793534554,
+     0.7701706188548294
+    ]
+   },
+   "noise in test only, no normalizer": {
+    "accuracy": 0.7512,
+    "macro_f1": 0.7496,
+    "macro_f1_std": 0.0168,
+    "train_vocab": 8173,
+    "oov_rate": 0.304,
+    "_f1_folds": [
+     0.7336738351254479,
+     0.7793822474910368,
+     0.7473707966598961,
+     0.7336025765553909,
+     0.7538263572354172
+    ]
+   },
+   "noise in test only, default normalizer": {
+    "accuracy": 0.7668,
+    "macro_f1": 0.7651,
+    "macro_f1_std": 0.0174,
+    "train_vocab": 8040,
+    "oov_rate": 0.1483,
+    "_f1_folds": [
+     0.7468071596300379,
+     0.7931677298311445,
+     0.7687039890429721,
+     0.7464705793534554,
+     0.7701706188548294
+    ]
+   },
+   "_gain_as_is_default": {
+    "mean": 0.0018,
+    "std": 0.0042,
+    "folds_improved": 3,
+    "folds": 5
+   },
+   "_gain_as_is_social": {
+    "mean": 0.0015,
+    "std": 0.0045,
+    "folds_improved": 3,
+    "folds": 5
+   },
+   "_gain_noise25": {
+    "mean": 0.0108,
+    "std": 0.0108,
+    "folds_improved": 4,
+    "folds": 5
+   },
+   "_gain_noise_test_only": {
+    "mean": 0.0155,
+    "std": 0.0032,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_n": 2894,
+   "_classes": {
+    "0": 1374,
+    "1": 1520
+   }
+  },
+  "News classification": {
+   "as is, no normalizer": {
+    "accuracy": 0.9542,
+    "macro_f1": 0.9535,
+    "macro_f1_std": 0.0044,
+    "train_vocab": 19716,
+    "oov_rate": 0.1505,
+    "_f1_folds": [
+     0.946610364039182,
+     0.954231631738094,
+     0.9603547305858783,
+     0.9543866916887017,
+     0.9520308719408993
+    ]
+   },
+   "as is, default normalizer": {
+    "accuracy": 0.954,
+    "macro_f1": 0.9533,
+    "macro_f1_std": 0.0045,
+    "train_vocab": 19672,
+    "oov_rate": 0.1499,
+    "_f1_folds": [
+     0.946610364039182,
+     0.954231631738094,
+     0.9603547305858783,
+     0.9543866916887017,
+     0.9507052427536129
+    ]
+   },
+   "as is, social preset": {
+    "accuracy": 0.954,
+    "macro_f1": 0.9533,
+    "macro_f1_std": 0.0045,
+    "train_vocab": 19672,
+    "oov_rate": 0.1499,
+    "_f1_folds": [
+     0.946610364039182,
+     0.954231631738094,
+     0.9603547305858783,
+     0.9543866916887017,
+     0.9507052427536129
+    ]
+   },
+   "noise 25% (train and test), no normalizer": {
+    "accuracy": 0.9483,
+    "macro_f1": 0.9475,
+    "macro_f1_std": 0.006,
+    "train_vocab": 23797,
+    "oov_rate": 0.1962,
+    "_f1_folds": [
+     0.9423948897880817,
+     0.9428394964013106,
+     0.9574817513710977,
+     0.9515944669861262,
+     0.9434208234606656
+    ]
+   },
+   "noise 25% (train and test), default normalizer": {
+    "accuracy": 0.954,
+    "macro_f1": 0.9533,
+    "macro_f1_std": 0.0045,
+    "train_vocab": 19672,
+    "oov_rate": 0.1499,
+    "_f1_folds": [
+     0.946610364039182,
+     0.954231631738094,
+     0.9603547305858783,
+     0.9543866916887017,
+     0.9507052427536129
+    ]
+   },
+   "noise in test only, no normalizer": {
+    "accuracy": 0.9302,
+    "macro_f1": 0.9297,
+    "macro_f1_std": 0.0115,
+    "train_vocab": 19716,
+    "oov_rate": 0.3965,
+    "_f1_folds": [
+     0.9254903536515259,
+     0.9301670406038434,
+     0.9422394134159117,
+     0.9403913347309573,
+     0.9104136411846291
+    ]
+   },
+   "noise in test only, default normalizer": {
+    "accuracy": 0.954,
+    "macro_f1": 0.9533,
+    "macro_f1_std": 0.0045,
+    "train_vocab": 19672,
+    "oov_rate": 0.1499,
+    "_f1_folds": [
+     0.946610364039182,
+     0.954231631738094,
+     0.9603547305858783,
+     0.9543866916887017,
+     0.9507052427536129
+    ]
+   },
+   "_gain_as_is_default": {
+    "mean": -0.0003,
+    "std": 0.0005,
+    "folds_improved": 0,
+    "folds": 5
+   },
+   "_gain_as_is_social": {
+    "mean": -0.0003,
+    "std": 0.0005,
+    "folds_improved": 0,
+    "folds": 5
+   },
+   "_gain_noise25": {
+    "mean": 0.0057,
+    "std": 0.0033,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_gain_noise_test_only": {
+    "mean": 0.0235,
+    "std": 0.009,
+    "folds_improved": 5,
+    "folds": 5
+   },
+   "_n": 3540,
+   "_classes": {
+    "2": 1230,
+    "1": 1074,
+    "0": 1236
+   }
+  }
+ }
+}

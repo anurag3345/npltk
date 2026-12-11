@@ -1,0 +1,317 @@
+{
+ "sizes": {
+  "NPLTK new": 352,
+  "NPLTK before (0.3.0)": 15,
+  "spaCy Nepali": 488,
+  "NLTK Nepali": 254
+ },
+ "corpus": {
+  "NPLTK new": {
+   "tokens_removed_pct": 42.3,
+   "purity_pct": 95.0,
+   "function_tokens_removed_pct": 98.8,
+   "content_tokens_removed_pct": 3.58,
+   "commonest_content_words_removed": [
+    "गरे",
+    "गर्न",
+    "गर्ने",
+    "गरी",
+    "गरिए",
+    "गरेर",
+    "गर्दा",
+    "भने",
+    "गर्दै",
+    "गर्नु",
+    "भन्ने",
+    "गरिरहे"
+   ]
+  },
+  "NPLTK before (0.3.0)": {
+   "tokens_removed_pct": 24.7,
+   "purity_pct": 99.9,
+   "function_tokens_removed_pct": 60.7,
+   "content_tokens_removed_pct": 0.04,
+   "commonest_content_words_removed": [
+    "छ",
+    "र",
+    "हो"
+   ]
+  },
+  "spaCy Nepali": {
+   "tokens_removed_pct": 42.6,
+   "purity_pct": 83.5,
+   "function_tokens_removed_pct": 87.5,
+   "content_tokens_removed_pct": 11.85,
+   "commonest_content_words_removed": [
+    "गरे",
+    "गर्न",
+    "कुरा",
+    "गर्ने",
+    "एक",
+    "केही",
+    "दिन",
+    "सबै",
+    "गरी",
+    "काम",
+    "आए",
+    "रूप"
+   ]
+  },
+  "NLTK Nepali": {
+   "tokens_removed_pct": 36.2,
+   "purity_pct": 87.6,
+   "function_tokens_removed_pct": 78.1,
+   "content_tokens_removed_pct": 7.54,
+   "commonest_content_words_removed": [
+    "गर्न",
+    "कुरा",
+    "गर्ने",
+    "एक",
+    "केही",
+    "सबै",
+    "गरी",
+    "आए",
+    "रूप",
+    "दुई",
+    "धेरै",
+    "समय"
+   ]
+  }
+ },
+ "classification": {
+  "Nepali tweets": {
+   "_n": 12000,
+   "no removal": {
+    "macro_f1": 0.6022,
+    "std": 0.0184,
+    "features": 28327,
+    "tokens_kept_pct": 100.0,
+    "gain": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "NPLTK new": {
+    "macro_f1": 0.6091,
+    "std": 0.0157,
+    "features": 20060,
+    "tokens_kept_pct": 62.8,
+    "gain": [
+     0.0069,
+     0.0105,
+     3
+    ]
+   },
+   "NPLTK before (0.3.0)": {
+    "macro_f1": 0.6102,
+    "std": 0.0187,
+    "features": 24282,
+    "tokens_kept_pct": 76.0,
+    "gain": [
+     0.008,
+     0.0104,
+     4
+    ]
+   },
+   "spaCy Nepali": {
+    "macro_f1": 0.6036,
+    "std": 0.0137,
+    "features": 19070,
+    "tokens_kept_pct": 59.0,
+    "gain": [
+     0.0013,
+     0.0195,
+     2
+    ]
+   },
+   "NLTK Nepali": {
+    "macro_f1": 0.6192,
+    "std": 0.0203,
+    "features": 21001,
+    "tokens_kept_pct": 66.2,
+    "gain": [
+     0.0169,
+     0.0104,
+     4
+    ]
+   }
+  },
+  "Social-media sentiment": {
+   "_n": 5880,
+   "no removal": {
+    "macro_f1": 0.6473,
+    "std": 0.0079,
+    "features": 13213,
+    "tokens_kept_pct": 100.0,
+    "gain": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "NPLTK new": {
+    "macro_f1": 0.6346,
+    "std": 0.0095,
+    "features": 8533,
+    "tokens_kept_pct": 66.0,
+    "gain": [
+     -0.0126,
+     0.01,
+     1
+    ]
+   },
+   "NPLTK before (0.3.0)": {
+    "macro_f1": 0.6449,
+    "std": 0.0031,
+    "features": 10889,
+    "tokens_kept_pct": 83.2,
+    "gain": [
+     -0.0024,
+     0.0067,
+     2
+    ]
+   },
+   "spaCy Nepali": {
+    "macro_f1": 0.6265,
+    "std": 0.0071,
+    "features": 8187,
+    "tokens_kept_pct": 63.1,
+    "gain": [
+     -0.0207,
+     0.0111,
+     0
+    ]
+   },
+   "NLTK Nepali": {
+    "macro_f1": 0.6314,
+    "std": 0.0071,
+    "features": 8928,
+    "tokens_kept_pct": 68.9,
+    "gain": [
+     -0.0159,
+     0.0114,
+     0
+    ]
+   }
+  },
+  "YouTube comments (NepSA)": {
+   "_n": 2894,
+   "no removal": {
+    "macro_f1": 0.7591,
+    "std": 0.0081,
+    "features": 5808,
+    "tokens_kept_pct": 100.0,
+    "gain": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "NPLTK new": {
+    "macro_f1": 0.757,
+    "std": 0.0096,
+    "features": 3789,
+    "tokens_kept_pct": 66.4,
+    "gain": [
+     -0.0021,
+     0.0138,
+     3
+    ]
+   },
+   "NPLTK before (0.3.0)": {
+    "macro_f1": 0.7648,
+    "std": 0.0103,
+    "features": 4740,
+    "tokens_kept_pct": 83.4,
+    "gain": [
+     0.0056,
+     0.0122,
+     3
+    ]
+   },
+   "spaCy Nepali": {
+    "macro_f1": 0.7622,
+    "std": 0.0052,
+    "features": 3694,
+    "tokens_kept_pct": 64.6,
+    "gain": [
+     0.0031,
+     0.0078,
+     3
+    ]
+   },
+   "NLTK Nepali": {
+    "macro_f1": 0.7639,
+    "std": 0.0094,
+    "features": 3950,
+    "tokens_kept_pct": 69.7,
+    "gain": [
+     0.0048,
+     0.0148,
+     3
+    ]
+   }
+  },
+  "News classification": {
+   "_n": 3540,
+   "no removal": {
+    "macro_f1": 0.9591,
+    "std": 0.005,
+    "features": 17401,
+    "tokens_kept_pct": 100.0,
+    "gain": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "NPLTK new": {
+    "macro_f1": 0.9658,
+    "std": 0.0045,
+    "features": 12624,
+    "tokens_kept_pct": 66.0,
+    "gain": [
+     0.0068,
+     0.0026,
+     5
+    ]
+   },
+   "NPLTK before (0.3.0)": {
+    "macro_f1": 0.9621,
+    "std": 0.0047,
+    "features": 14297,
+    "tokens_kept_pct": 76.7,
+    "gain": [
+     0.003,
+     0.0012,
+     5
+    ]
+   },
+   "spaCy Nepali": {
+    "macro_f1": 0.967,
+    "std": 0.0074,
+    "features": 12259,
+    "tokens_kept_pct": 63.7,
+    "gain": [
+     0.0079,
+     0.0038,
+     5
+    ]
+   },
+   "NLTK Nepali": {
+    "macro_f1": 0.9647,
+    "std": 0.0047,
+    "features": 12966,
+    "tokens_kept_pct": 68.5,
+    "gain": [
+     0.0057,
+     0.0013,
+     5
+    ]
+   }
+  }
+ },
+ "corpus_tokens": 212461,
+ "function_token_share_pct": 40.6
+}

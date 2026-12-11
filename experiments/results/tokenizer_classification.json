@@ -1,0 +1,366 @@
+{
+ "Nepali tweets": {
+  "_n": 12000,
+  "whitespace": {
+   "macro_f1": 0.5815,
+   "std": 0.0114,
+   "accuracy": 0.7057,
+   "word_types": 29161,
+   "new_word_minus_this": [
+    0.0208,
+    0.0259,
+    3
+   ]
+  },
+  "Indic NLP Library": {
+   "macro_f1": 0.6063,
+   "std": 0.0107,
+   "accuracy": 0.713,
+   "word_types": 28042,
+   "new_word_minus_this": [
+    -0.0041,
+    0.0107,
+    2
+   ]
+  },
+  "spaCy (ne)": {
+   "macro_f1": 0.6105,
+   "std": 0.0164,
+   "accuracy": 0.7136,
+   "word_types": 28009,
+   "new_word_minus_this": [
+    -0.0083,
+    0.0068,
+    1
+   ]
+  },
+  "NLTK TweetTokenizer": {
+   "macro_f1": 0.6083,
+   "std": 0.0177,
+   "accuracy": 0.7148,
+   "word_types": 27980,
+   "new_word_minus_this": [
+    -0.0061,
+    0.0073,
+    2
+   ]
+  },
+  "NPLTK 0.3.3 word": {
+   "macro_f1": 0.607,
+   "std": 0.0202,
+   "accuracy": 0.7133,
+   "word_types": 21330,
+   "new_word_minus_this": [
+    -0.0048,
+    0.0131,
+    2
+   ]
+  },
+  "NPLTK new rule": {
+   "macro_f1": 0.6124,
+   "std": 0.0162,
+   "accuracy": 0.7155,
+   "word_types": 27944,
+   "new_word_minus_this": [
+    -0.0102,
+    0.009,
+    1
+   ]
+  },
+  "NPLTK new hybrid": {
+   "macro_f1": 0.6027,
+   "std": 0.0109,
+   "accuracy": 0.7148,
+   "word_types": 20037,
+   "new_word_minus_this": [
+    -0.0005,
+    0.0135,
+    2
+   ]
+  },
+  "NPLTK new word": {
+   "macro_f1": 0.6022,
+   "std": 0.0184,
+   "accuracy": 0.7095,
+   "word_types": 19585,
+   "new_word_minus_this": [
+    0.0,
+    0.0,
+    0
+   ]
+  }
+ },
+ "Social-media sentiment": {
+  "_n": 5880,
+  "whitespace": {
+   "macro_f1": 0.6206,
+   "std": 0.0136,
+   "accuracy": 0.66,
+   "word_types": 18767,
+   "new_word_minus_this": [
+    0.0267,
+    0.0083,
+    5
+   ]
+  },
+  "Indic NLP Library": {
+   "macro_f1": 0.6326,
+   "std": 0.0109,
+   "accuracy": 0.6731,
+   "word_types": 17017,
+   "new_word_minus_this": [
+    0.0147,
+    0.0045,
+    5
+   ]
+  },
+  "spaCy (ne)": {
+   "macro_f1": 0.6304,
+   "std": 0.0054,
+   "accuracy": 0.6721,
+   "word_types": 16918,
+   "new_word_minus_this": [
+    0.0168,
+    0.0063,
+    5
+   ]
+  },
+  "NLTK TweetTokenizer": {
+   "macro_f1": 0.6309,
+   "std": 0.0093,
+   "accuracy": 0.6724,
+   "word_types": 16631,
+   "new_word_minus_this": [
+    0.0164,
+    0.009,
+    5
+   ]
+  },
+  "NPLTK 0.3.3 word": {
+   "macro_f1": 0.6471,
+   "std": 0.0047,
+   "accuracy": 0.6862,
+   "word_types": 14439,
+   "new_word_minus_this": [
+    0.0002,
+    0.0058,
+    3
+   ]
+  },
+  "NPLTK new rule": {
+   "macro_f1": 0.6324,
+   "std": 0.0061,
+   "accuracy": 0.6735,
+   "word_types": 16567,
+   "new_word_minus_this": [
+    0.0149,
+    0.0052,
+    5
+   ]
+  },
+  "NPLTK new hybrid": {
+   "macro_f1": 0.6433,
+   "std": 0.0042,
+   "accuracy": 0.683,
+   "word_types": 12761,
+   "new_word_minus_this": [
+    0.004,
+    0.0091,
+    2
+   ]
+  },
+  "NPLTK new word": {
+   "macro_f1": 0.6473,
+   "std": 0.0079,
+   "accuracy": 0.6854,
+   "word_types": 14013,
+   "new_word_minus_this": [
+    0.0,
+    0.0,
+    0
+   ]
+  }
+ },
+ "YouTube comments (NepSA)": {
+  "_n": 2894,
+  "whitespace": {
+   "macro_f1": 0.7608,
+   "std": 0.005,
+   "accuracy": 0.7623,
+   "word_types": 8177,
+   "new_word_minus_this": [
+    -0.0017,
+    0.0059,
+    2
+   ]
+  },
+  "Indic NLP Library": {
+   "macro_f1": 0.7604,
+   "std": 0.0056,
+   "accuracy": 0.7619,
+   "word_types": 8138,
+   "new_word_minus_this": [
+    -0.0013,
+    0.0068,
+    2
+   ]
+  },
+  "spaCy (ne)": {
+   "macro_f1": 0.7595,
+   "std": 0.006,
+   "accuracy": 0.7609,
+   "word_types": 8130,
+   "new_word_minus_this": [
+    -0.0003,
+    0.0053,
+    2
+   ]
+  },
+  "NLTK TweetTokenizer": {
+   "macro_f1": 0.7595,
+   "std": 0.0068,
+   "accuracy": 0.7609,
+   "word_types": 8126,
+   "new_word_minus_this": [
+    -0.0003,
+    0.0036,
+    2
+   ]
+  },
+  "NPLTK 0.3.3 word": {
+   "macro_f1": 0.7603,
+   "std": 0.0081,
+   "accuracy": 0.7619,
+   "word_types": 8097,
+   "new_word_minus_this": [
+    -0.0012,
+    0.0052,
+    1
+   ]
+  },
+  "NPLTK new rule": {
+   "macro_f1": 0.7588,
+   "std": 0.0077,
+   "accuracy": 0.7602,
+   "word_types": 8122,
+   "new_word_minus_this": [
+    0.0004,
+    0.0045,
+    2
+   ]
+  },
+  "NPLTK new hybrid": {
+   "macro_f1": 0.7733,
+   "std": 0.011,
+   "accuracy": 0.7751,
+   "word_types": 7062,
+   "new_word_minus_this": [
+    -0.0142,
+    0.0155,
+    1
+   ]
+  },
+  "NPLTK new word": {
+   "macro_f1": 0.7591,
+   "std": 0.0081,
+   "accuracy": 0.7605,
+   "word_types": 8071,
+   "new_word_minus_this": [
+    0.0,
+    0.0,
+    0
+   ]
+  }
+ },
+ "News classification": {
+  "_n": 3540,
+  "whitespace": {
+   "macro_f1": 0.9558,
+   "std": 0.005,
+   "accuracy": 0.9565,
+   "word_types": 19729,
+   "new_word_minus_this": [
+    0.0032,
+    0.0024,
+    5
+   ]
+  },
+  "Indic NLP Library": {
+   "macro_f1": 0.953,
+   "std": 0.0047,
+   "accuracy": 0.9537,
+   "word_types": 18944,
+   "new_word_minus_this": [
+    0.0061,
+    0.0015,
+    5
+   ]
+  },
+  "spaCy (ne)": {
+   "macro_f1": 0.9521,
+   "std": 0.0062,
+   "accuracy": 0.9528,
+   "word_types": 18341,
+   "new_word_minus_this": [
+    0.0069,
+    0.0047,
+    5
+   ]
+  },
+  "NLTK TweetTokenizer": {
+   "macro_f1": 0.9524,
+   "std": 0.0064,
+   "accuracy": 0.9531,
+   "word_types": 18356,
+   "new_word_minus_this": [
+    0.0066,
+    0.005,
+    4
+   ]
+  },
+  "NPLTK 0.3.3 word": {
+   "macro_f1": 0.9605,
+   "std": 0.0052,
+   "accuracy": 0.961,
+   "word_types": 13941,
+   "new_word_minus_this": [
+    -0.0014,
+    0.0039,
+    3
+   ]
+  },
+  "NPLTK new rule": {
+   "macro_f1": 0.953,
+   "std": 0.0065,
+   "accuracy": 0.9537,
+   "word_types": 18350,
+   "new_word_minus_this": [
+    0.0061,
+    0.0053,
+    4
+   ]
+  },
+  "NPLTK new hybrid": {
+   "macro_f1": 0.9602,
+   "std": 0.0085,
+   "accuracy": 0.9607,
+   "word_types": 13783,
+   "new_word_minus_this": [
+    -0.0011,
+    0.0073,
+    3
+   ]
+  },
+  "NPLTK new word": {
+   "macro_f1": 0.9591,
+   "std": 0.005,
+   "accuracy": 0.9596,
+   "word_types": 12403,
+   "new_word_minus_this": [
+    0.0,
+    0.0,
+    0
+   ]
+  }
+ }
+}

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List, Tuple, Dict, Any
+from typing import Any, Dict, List, Sequence, Tuple, TypeVar, Union
 
 from npltk.tokenizer.types import Token, TokenType
+
+T = TypeVar("T", str, Token)
 
 
 class StopWordRemover:
@@ -24,11 +26,10 @@ class StopWordRemover:
                 if line.strip() and not line.startswith("#")
             }
 
-    def _tok_text(self, tok: Token) -> str | None:
-        """
-        Your Token prints as Token(text='...', ...), so prefer .text.
-        Fallback to .value if present.
-        """
+    def _tok_text(self, tok: Union[str, Token]) -> str | None:
+        """The text of a token: a plain string, or the ``.text`` of a ``Token``."""
+        if isinstance(tok, str):
+            return tok
         val = getattr(tok, "text", None)
         if isinstance(val, str):
             return val
@@ -37,19 +38,25 @@ class StopWordRemover:
             return val
         return None
 
-    def remove(self, tokens: List[Token]) -> Tuple[List[Token], Dict[str, Any]]:
-        filtered: List[Token] = []
+    def is_stopword(self, word: str) -> bool:
+        return word in self.stopwords
+
+    def remove(self, tokens: Sequence[T]) -> Tuple[List[T], Dict[str, Any]]:
+        """Drop stop words from a list of tokens.
+
+        ``tokens`` may be plain strings or the ``Token`` objects the tokenizer
+        returns; the kept items come back unchanged, in order. For ``Token``
+        objects only word tokens are checked, so a number or punctuation mark
+        is never removed.
+        """
+        filtered: List[T] = []
         removed_words: List[str] = []
 
         for tok in tokens:
             val = self._tok_text(tok)
-            ttype = getattr(tok, "type", None)
+            is_word = isinstance(tok, str) or getattr(tok, "type", None) in self.word_like_types
 
-            if (
-                isinstance(val, str)
-                and (not self.word_like_types or ttype in self.word_like_types)
-                and val in self.stopwords
-            ):
+            if isinstance(val, str) and is_word and val in self.stopwords:
                 removed_words.append(val)
                 continue
 
